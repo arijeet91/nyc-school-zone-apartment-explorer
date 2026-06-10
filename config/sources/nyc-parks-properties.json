@@ -1,0 +1,32 @@
+{
+  "source_name": "nyc_parks_properties",
+  "source_version": "2026-06-09",
+  "source_url": "https://www.arcgis.com/home/item.html?id=aa0d71a384f5434baa321e24a2f81ad2",
+  "arcgis_feature_server": "https://services1.arcgis.com/8cuieNI8NbqQZQVJ/arcgis/rest/services/NYC_Parks_Properties_view/FeatureServer",
+  "raw_files": {
+    "arcgis_item": "raw/poi/parks/nyc-parks-properties/arcgis-item.json",
+    "arcgis_layer": "raw/poi/parks/nyc-parks-properties/arcgis-layer.json",
+    "arcgis_geojson_page_1": "raw/poi/parks/nyc-parks-properties/parks-properties-arcgis.geojson",
+    "arcgis_geojson_page_2": "raw/poi/parks/nyc-parks-properties/parks-properties-arcgis-page-2.geojson",
+    "socrata_geojson_unusable": "raw/poi/parks/nyc-parks-properties/parks-properties.geojson"
+  },
+  "raw_sha256": {
+    "arcgis_geojson_page_1": "70422C7C3C08D87F16BD6514CAE5CB5C50E2388AE2A0887A899359A9383F2E72",
+    "arcgis_geojson_page_2": "27ADD43EC476D4F3073593C6251257760B838B6C70A79761AD5742EFF8C23A2F"
+  },
+  "row_counts": {
+    "arcgis_features_total": 2202,
+    "arcgis_page_1_features": 2000,
+    "arcgis_page_2_features": 202
+  },
+  "geometry_types": {
+    "polygon": 1906,
+    "multipolygon": 296
+  },
+  "notes": [
+    "Use the ArcGIS FeatureServer GeoJSON pages for canonical park boundaries.",
+    "The Socrata GeoJSON download produced 2058 features with null geometry/properties and should not be used for park proximity.",
+    "Park proximity should use distance to polygon boundary or polygon surface, not park centroid, especially for Central Park and Riverside Park.",
+    "For walking-network distance, sample candidate boundary/access points and run shortest-path only for the closest candidates."
+  ]
+}

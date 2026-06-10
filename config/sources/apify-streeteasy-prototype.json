@@ -1,0 +1,56 @@
+{
+  "source_family": "streeteasy_apify",
+  "default_run_id": "2026-06-ues-uws-pilot",
+  "default_max_results": 25,
+  "output_root": "raw/listings/apify",
+  "search_urls": [
+    "https://streeteasy.com/for-rent/upper-west-side",
+    "https://streeteasy.com/for-rent/upper-east-side"
+  ],
+  "providers": {
+    "crawlerbros": {
+      "actor_id": "crawlerbros~streeteasy-scraper",
+      "display_name": "CrawlerBros StreetEasy Scraper",
+      "pricing": {
+        "usd_per_1000_results": 5.0
+      },
+      "result_limit_field": "maxResults",
+      "input": {
+        "startUrls": [],
+        "maxResults": 25,
+        "detailedMode": true
+      },
+      "notes": [
+        "Recommended for first prototype because detailedMode targets listing-page fields used by ranking.",
+        "Use small capped runs first to validate amenity coverage before spending more budget."
+      ]
+    },
+    "memo23": {
+      "actor_id": "memo23~streeteasy-ppr",
+      "display_name": "memo23 StreetEasy PPE",
+      "pricing": {
+        "usd_per_1000_results": 3.0
+      },
+      "result_limit_field": "maxItems",
+      "input": {
+        "startUrls": [],
+        "maxItems": 25,
+        "moreResults": false,
+        "monitoringMode": false,
+        "maxConcurrency": 3,
+        "minConcurrency": 1,
+        "maxRequestRetries": 10,
+        "proxy": {
+          "useApifyProxy": true,
+          "apifyProxyGroups": [
+            "RESIDENTIAL"
+          ]
+        }
+      },
+      "notes": [
+        "Useful comparison provider because it is cheaper per listed result and broader.",
+        "Keep moreResults=false for budget safety during prototype runs."
+      ]
+    }
+  }
+}

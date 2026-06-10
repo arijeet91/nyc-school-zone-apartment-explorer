@@ -1,0 +1,34 @@
+{
+  "source_name": "nys_retail_food_stores",
+  "source_version": "2026-06-03",
+  "source_url": "https://data.ny.gov/en/Economic-Development/Retail-Food-Stores/9a8c-vfzj/about_data",
+  "download_url": "https://data.ny.gov/api/views/9a8c-vfzj/rows.csv?accessType=DOWNLOAD",
+  "metadata_url": "https://data.ny.gov/api/views/9a8c-vfzj/columns.json",
+  "raw_files": {
+    "csv": "raw/poi/grocery/nys-retail-food-stores/retail-food-stores.csv",
+    "columns": "raw/poi/grocery/nys-retail-food-stores/columns.json"
+  },
+  "raw_sha256": "D93F47B4F4982440B50A2D4DF459344DDC81A6F4D21E3D131AADC5F886FED7A2",
+  "row_counts": {
+    "statewide_rows": 24281,
+    "statewide_rows_with_georeference": 22999,
+    "nyc_rows_by_county": 11472,
+    "nyc_rows_with_georeference": 11224
+  },
+  "nyc_counties": [
+    "BRONX",
+    "KINGS",
+    "NEW YORK",
+    "QUEENS",
+    "RICHMOND"
+  ],
+  "coordinate_field": {
+    "raw_column": "Georeference",
+    "format": "POINT (longitude latitude)"
+  },
+  "notes": [
+    "Raw source is statewide and includes many food-retail types, including convenience stores and small groceries.",
+    "The first grocery proximity feature should filter to NYC counties, parse Georeference into longitude/latitude, and then curate family-relevant chains/supermarkets.",
+    "Some matched brand names are embedded vendors inside a larger supermarket, so cleaning should avoid counting vendors such as sushi counters as separate grocery destinations."
+  ]
+}

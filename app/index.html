@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NYC Elementary Zone Apartment Finder</title>
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIINfQZ8xZSMgxJ0CVtCjzjHf9eNlfWPgU="
+      crossorigin=""
+    />
+    <link rel="stylesheet" href="/src/styles.css?v=20260602-all-percentiles" />
+  </head>
+  <body>
+    <div id="app">
+      <aside class="sidebar">
+        <header class="app-header">
+          <p class="eyebrow">NYC Elementary Zones</p>
+          <h1>School-first apartment search</h1>
+        </header>
+
+        <label class="control-label" for="schoolSelect">School</label>
+        <select id="schoolSelect" class="school-select"></select>
+
+        <section class="panel school-panel" aria-labelledby="schoolHeading">
+          <div class="panel-heading">
+            <p class="eyebrow">Selected school</p>
+            <h2 id="schoolHeading">Loading...</h2>
+          </div>
+          <dl class="profile-grid" id="schoolProfile"></dl>
+          <p class="zone-warning" id="zoneWarning" hidden></p>
+        </section>
+
+        <section class="panel listings-panel" aria-labelledby="listingsHeading">
+          <div class="panel-heading">
+            <p class="eyebrow">Matched rentals</p>
+            <h2 id="listingsHeading">Apartments in zone</h2>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Address</th>
+                  <th>
+                    <button class="sort-button" type="button" data-sort-field="bedrooms">Bed</button>
+                  </th>
+                  <th>
+                    <button class="sort-button" type="button" data-sort-field="price">Rent</button>
+                  </th>
+                </tr>
+              </thead>
+              <tbody id="listingRows"></tbody>
+            </table>
+          </div>
+        </section>
+      </aside>
+
+      <main class="map-shell">
+        <div id="map"></div>
+      </main>
+    </div>
+
+    <script
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+      crossorigin=""
+    ></script>
+    <script type="module" src="/src/main.js?v=20260602-all-percentiles"></script>
+  </body>
+</html>

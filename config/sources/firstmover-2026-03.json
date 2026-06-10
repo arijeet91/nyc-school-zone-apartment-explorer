@@ -1,0 +1,61 @@
+{
+  "source_name": "firstmover",
+  "source_version": "2026-03",
+  "snapshot_month": "2026-03",
+  "source_url": "https://raw.githubusercontent.com/benfwalla/firstmover-open-data-project/main/public/data/2026-03.csv",
+  "raw_file": "raw/listings/firstmover/2026-03.csv",
+  "canonical_outputs": {
+    "all_listings_jsonl": "data/canonical/listings/all_listings.jsonl",
+    "app_eligible_listings_jsonl": "data/canonical/listings/nyc_app_eligible_listings.jsonl",
+    "app_eligible_listings_csv": "data/canonical/listings/nyc_app_eligible_listings.csv",
+    "manifest": "data/canonical/listings/manifest.json",
+    "validation_report": "data/canonical/listings/validation_report.json"
+  },
+  "app_eligibility": {
+    "allowed_states": ["NY"],
+    "allowed_boroughs": ["Manhattan", "Brooklyn", "Queens", "Bronx", "Staten Island"],
+    "require_coordinates": true
+  },
+  "plausible_coordinate_bounds": {
+    "latitude_min": 40.45,
+    "latitude_max": 40.95,
+    "longitude_min": -74.30,
+    "longitude_max": -73.65
+  },
+  "field_map": {
+    "source_listing_id": "id",
+    "source_url": "url",
+    "first_seen_at": "created_at_utc",
+    "available_date": "available_date",
+    "street": "street",
+    "unit": "unit",
+    "neighborhood": "neighborhood",
+    "borough": "borough",
+    "zip_code": "zip_code",
+    "state": "state",
+    "latitude": "latitude",
+    "longitude": "longitude",
+    "building_type": "building_type",
+    "bedrooms": "bedrooms",
+    "bathrooms": "bathrooms",
+    "half_baths": "half_baths",
+    "sqft": "sqft",
+    "furnished": "furnished",
+    "is_new_development": "is_new_development",
+    "lease_months": "lease_months",
+    "months_free": "months_free",
+    "price": "price",
+    "net_effective_price": "net_effective_price",
+    "no_fee": "no_fee",
+    "source_group": "source_group",
+    "source_type": "source_type",
+    "has_videos": "has_videos",
+    "has_3d_tour": "has_3d_tour",
+    "media_asset_count": "media_asset_count",
+    "lead_photo_id": "lead_photo_id",
+    "photo_ids": "photo_ids",
+    "open_house_start_utc": "open_house_start_utc",
+    "open_house_end_utc": "open_house_end_utc",
+    "open_house_appointment_only": "open_house_appointment_only"
+  }
+}

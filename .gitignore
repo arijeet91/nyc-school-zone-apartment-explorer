@@ -1,0 +1,24 @@
+node_modules/
+app/node_modules/
+app/dist/
+*.log
+__pycache__/
+*.pyc
+.env
+.env.*
+
+# Local raw caches and generated analytical outputs.
+raw/
+data/
+analysis/
+outputs/
+
+# Local note/editor/runtime folders.
+.obsidian/
+.DS_Store
+Thumbs.db
+
+# Keep the public demo data bundle, which is generated for the frontend.
+!app/public/data/
+!app/public/data/**
+app/public/data/listings_by_school.json
