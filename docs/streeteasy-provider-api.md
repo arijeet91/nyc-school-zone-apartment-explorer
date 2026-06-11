@@ -5,7 +5,7 @@
 **Sources**:
 
 - `config/sources/apify-streeteasy-prototype.json`
-- `scripts/listing_provider_api.mjs`
+- `scripts/ingestion/listing_provider_api.mjs`
 - Apify Actor API `run-sync-get-dataset-items`
 
 **Last updated**: 2026-06-03.
@@ -26,11 +26,11 @@ Current prototype providers:
 Dry runs do not call Apify or spend credits. They print the actor input, output folder, request hash, and rough actor-charge estimate.
 
 ```powershell
-& 'C:\Users\rache\.cache\codex-runtimes\codex-primary-runtime\dependencies\node\bin\node.exe' .\scripts\listing_provider_api.mjs plan --provider crawlerbros --max-results 25 --run-id 2026-06-ues-uws-pilot
+& 'C:\Users\rache\.cache\codex-runtimes\codex-primary-runtime\dependencies\node\bin\node.exe' .\scripts\ingestion\listing_provider_api.mjs plan --provider crawlerbros --max-results 25 --run-id 2026-06-ues-uws-pilot
 ```
 
 ```powershell
-& 'C:\Users\rache\.cache\codex-runtimes\codex-primary-runtime\dependencies\node\bin\node.exe' .\scripts\listing_provider_api.mjs plan --provider memo23 --max-results 25 --run-id 2026-06-ues-uws-pilot
+& 'C:\Users\rache\.cache\codex-runtimes\codex-primary-runtime\dependencies\node\bin\node.exe' .\scripts\ingestion\listing_provider_api.mjs plan --provider memo23 --max-results 25 --run-id 2026-06-ues-uws-pilot
 ```
 
 ## Run
@@ -39,7 +39,7 @@ Set `APIFY_TOKEN` in the shell, then run one provider.
 
 ```powershell
 $env:APIFY_TOKEN = '<token>'
-& 'C:\Users\rache\.cache\codex-runtimes\codex-primary-runtime\dependencies\node\bin\node.exe' .\scripts\listing_provider_api.mjs run --provider crawlerbros --max-results 25 --run-id 2026-06-ues-uws-pilot
+& 'C:\Users\rache\.cache\codex-runtimes\codex-primary-runtime\dependencies\node\bin\node.exe' .\scripts\ingestion\listing_provider_api.mjs run --provider crawlerbros --max-results 25 --run-id 2026-06-ues-uws-pilot
 ```
 
 Outputs:

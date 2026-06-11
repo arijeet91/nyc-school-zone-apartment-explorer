@@ -71,3 +71,4 @@
 - Ingested NYC Parks Properties polygons from the ArcGIS FeatureServer, added source config, and documented park boundary-distance methodology.
 - Added `wiki/school-zone-product-justification.md` to document the closest-vs-zoned analysis and the core product argument that nearest-school proximity is not a reliable proxy for admissions access.
 - Prepared the project for public GitHub sharing with a portfolio README, MIT license, legal/ethics notice, Git ignore rules for local raw/generated caches, and `wiki/github-publication.md`.
+- Curated the public repository structure by renaming `wiki/` to `docs/`, separating research and ingestion scripts, adding a scripts index, and keeping third-party listing payloads out of Git history.

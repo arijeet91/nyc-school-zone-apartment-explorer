@@ -15,6 +15,9 @@ outputs/
 
 # Local note/editor/runtime folders.
 .obsidian/
+Claude.md.md
+Welcome.md
+templates/
 .DS_Store
 Thumbs.db
 

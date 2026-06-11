@@ -28,7 +28,7 @@ Most apartment-search workflows expose nearby schools, but proximity is not the 
 - explainable metric engineering for school percentiles and ranking features;
 - product judgment around sensitive housing and education data.
 
-See [wiki/school-zone-product-justification.md](wiki/school-zone-product-justification.md) and [wiki/data-architecture.md](wiki/data-architecture.md).
+See [docs/school-zone-product-justification.md](docs/school-zone-product-justification.md) and [docs/data-architecture.md](docs/data-architecture.md).
 
 ## Data Sources
 
@@ -40,7 +40,7 @@ The project uses public or locally cached research/prototype data sources, inclu
 - NYC/NYS public POI sources for grocery and parks research.
 - Static rental-listing snapshots used for prototype matching.
 
-Raw datasets are intentionally not all committed to the public repository. Source manifests and documentation live under [config/sources](config/sources) and [wiki](wiki).
+Raw datasets are intentionally not all committed to the public repository. Source manifests and documentation live under [config/sources](config/sources) and [docs](docs).
 
 ## Run Locally
 
@@ -77,9 +77,11 @@ $env:PORT='5174'; & 'C:\Users\rache\.cache\codex-runtimes\codex-primary-runtime\
 ## Repository Map
 
 - [app](app) - Leaflet frontend and static app bundle inputs.
-- [scripts](scripts) - data builders, validators, source inspectors, and local server.
+- [scripts](scripts) - primary build, validation, and local server scripts.
+- [scripts/research](scripts/research) - one-off inspection and analysis utilities kept separate from the main workflow.
+- [scripts/ingestion](scripts/ingestion) - prototype provider-ingestion helpers.
 - [config/sources](config/sources) - source manifests and ingestion metadata.
-- [wiki](wiki) - methodology, source notes, architecture, backlog, and design decisions.
+- [docs](docs) - methodology, source notes, architecture, backlog, and design decisions.
 - [data](data) - generated canonical/features/app outputs, usually regenerated locally.
 - [raw](raw) - local raw-source cache, usually excluded from public Git history.
 
