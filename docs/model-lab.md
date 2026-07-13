@@ -27,7 +27,7 @@ The lab materially changed the model design:
 - Some housing preferences are continuous curves, while others are discrete steps. Rent and living space benefit from smooth curves. Bedrooms and bathrooms are easier to reason about as explicit shortfall and surplus steps.
 - “Importance” was doing too many jobs. Price now has a fixed structural weight, while its slider controls overspend tolerance. Amenities retain an importance scale because their primary role is relative preference.
 - Core constraints should influence the aggregate more than convenience amenities. The current built-in multipliers are `2×` for price, `1.5×` for bedrooms and bathrooms, and `1×` for everything else.
-- A sixth slider position is meaningfully different from a larger weight. It is a hard requirement: “Must stay under” for price and “Must have” for other features.
+- A sixth slider position is meaningfully different from a larger weight. It is a hard requirement: “Must stay under” for price and “Must have” for other features. Required features remain in the aggregate: a passing binary requirement contributes 5/5. A failure contributes 0/5 and invokes a global veto, setting the visible listing's total match score to 0 without removing it from comparison.
 - A normalized score can exceed 100 when an apartment exceeds expectations. Feature utilities are ordinarily anchored at 5/5 but favorable price, bedroom, bathroom, and living-space outcomes can earn a capped 7/5 bonus.
 
 These decisions were easier to reach by watching curves and contributions change than by reasoning only from formulas or static examples.
@@ -69,7 +69,7 @@ Price uses a fixed priority of 5 with its `2×` multiplier, giving it an effecti
 - The diagnostic view spans 20% below through 10% above the target.
 - Budget-firmness positions control only the overspend tolerance: 10%, 7.5%, 5%, 2.5%, and near-zero.
 - Near-zero firmness keeps over-budget apartments eligible but applies a severe penalty immediately above the target.
-- “Must stay under” makes an over-budget apartment ineligible.
+- “Must stay under” invokes the must-have veto when an apartment is over budget: the listing remains visible, but its total match score becomes 0.
 
 ### Bedrooms and bathrooms
 

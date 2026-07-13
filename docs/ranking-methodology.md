@@ -54,7 +54,7 @@ This is explainable and recruiter-friendly because it mirrors real apartment tra
 - The cheaper-than-target bonus always uses the same 5% curve tolerance, regardless of budget firmness.
 - Bedrooms and bathrooms carry a `1.5×` built-in weight. Living space, location preferences, and amenities carry `1×`.
 
-The separate model lab uses importance values 1-5 as aggregate weights. Position 6 is a must-have requirement and does not act as a larger weight.
+The separate model lab uses importance values 1-5 as aggregate weights. Position 6 is a must-have requirement rather than a larger user-selected weight, but the feature remains in the aggregate calculation at its full effective weight. A passing binary requirement contributes 5/5. A failing requirement contributes 0/5 and triggers a global veto: the listing remains visible, but its total match score becomes 0. The same veto applies when rent exceeds a “Must stay under” budget.
 
 Bedrooms and bathrooms use explicit shortfall utilities rather than continuous decay curves:
 

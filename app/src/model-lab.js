@@ -136,16 +136,17 @@ function scoreListing(listing) {
     if (required) requirementCount += 1;
     const requirementPassed = utility !== null && utility >= 4.999;
     if (required && !requirementPassed) eligible = false;
-    if (!required && utility !== null) {
+    if (utility !== null) {
       weightedPoints += utility * weight;
       knownWeight += weight;
     }
     results.push({ feature, preference, actual, utility, required, requirementPassed, weight });
   });
 
-  const score = knownWeight ? (weightedPoints / (5 * knownWeight)) * 100 : null;
+  const rawScore = knownWeight ? (weightedPoints / (5 * knownWeight)) * 100 : null;
+  const score = !eligible && requirementCount ? 0 : rawScore;
   const coverage = selectedWeight ? (results.reduce((sum, result) => sum + (result.utility === null ? 0 : result.weight), 0) / selectedWeight) * 100 : null;
-  return { results, score, coverage, eligible, requirementCount, weightedPoints, knownWeight };
+  return { results, score, rawScore, coverage, eligible, requirementCount, weightedPoints, knownWeight };
 }
 
 function formatActual(result) {
@@ -298,25 +299,29 @@ function renderContribution(scored) {
     return;
   }
   contributionChart.innerHTML = scored.results.map(result => {
-    const weight = result.required ? 0 : result.weight;
-    const contribution = result.utility === null || result.required ? null : result.utility * weight;
+    const weight = result.weight;
+    const contribution = result.utility === null ? null : result.utility * weight;
     const displayMaximum = Math.max(5, result.feature.maxUtility || 5);
     const width = result.utility === null ? 0 : (result.utility / displayMaximum) * 100;
     const baselineWidth = (5 / displayMaximum) * 100;
     const possible = 5 * weight;
-    const value = result.required
-      ? (result.requirementPassed ? "Passes requirement" : "Fails requirement")
-      : result.utility === null
+    const value = result.utility === null
         ? "Unknown · not scored"
-        : `${result.utility.toFixed(2)}/5 · earned ${contribution.toFixed(2)} of ${possible.toFixed(0)}`;
+        : result.required
+          ? `${result.requirementPassed ? "Passes" : "Fails"} requirement · ${result.utility.toFixed(2)}/5 · earned ${contribution.toFixed(2)} of ${possible.toFixed(0)}`
+          : `${result.utility.toFixed(2)}/5 · earned ${contribution.toFixed(2)} of ${possible.toFixed(0)}`;
     return `
       <div class="contribution-row">
-        <div class="contribution-name"><strong>${result.feature.label}</strong><span>${result.required ? "Requirement" : `Weight ${weight}`}</span></div>
+        <div class="contribution-name"><strong>${result.feature.label}</strong><span>${result.required ? `Requirement · weight ${weight}` : `Weight ${weight}`}</span></div>
         <div class="bar-track" aria-label="${result.feature.label} utility ${result.utility === null ? "unknown" : result.utility.toFixed(2)} relative to ordinary satisfaction of 5"><div class="bar-fill${result.utility === null ? " is-unknown" : ""}${result.required ? " is-required" : ""}${result.utility > 5 ? " is-bonus" : ""}" style="width:${width}%"></div>${displayMaximum > 5 ? `<span class="bar-baseline" style="left:${baselineWidth}%" aria-hidden="true"></span>` : ""}</div>
         <div class="contribution-value">${value}</div>
       </div>`;
   }).join("");
-  scoreFormula.textContent = scored.knownWeight ? `${scored.weightedPoints.toFixed(2)} weighted points ÷ ${scored.knownWeight} weight ÷ 5` : "Requirements and unknown evidence do not enter the weighted average";
+  scoreFormula.textContent = !scored.eligible && scored.requirementCount
+    ? `Must-have veto · calculated score ${scored.rawScore === null ? "—" : Math.round(scored.rawScore)} becomes 0`
+    : scored.knownWeight
+      ? `${scored.weightedPoints.toFixed(2)} weighted points ÷ ${scored.knownWeight} weight ÷ 5`
+      : "Unknown evidence does not enter the weighted average";
 }
 
 function renderScore(scored) {
