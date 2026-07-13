@@ -29,6 +29,7 @@ The lab materially changed the model design:
 - Core constraints should influence the aggregate more than convenience amenities. The current built-in multipliers are `2×` for price, `1.5×` for bedrooms and bathrooms, and `1×` for everything else.
 - A sixth slider position is meaningfully different from a larger weight. It is a hard requirement: “Must stay under” for price and “Must have” for other features. Required features remain in the aggregate: a passing binary requirement contributes 5/5. A failure contributes 0/5 and invokes a global veto, setting the visible listing's total match score to 0 without removing it from comparison.
 - A normalized score can exceed 100 when an apartment exceeds expectations. Feature utilities are ordinarily anchored at 5/5 but favorable price, bedroom, bathroom, and living-space outcomes can earn a capped 7/5 bonus.
+- Aggregate scoring is a normalized weighted average. Raising the importance of a feature that scores exactly 5/5 increases earned and possible points proportionally, so it does not manufacture a higher match score. Importance instead changes how strongly a miss, surplus, or bonus affects the result.
 
 These decisions were easier to reach by watching curves and contributions change than by reasoning only from formulas or static examples.
 
@@ -62,6 +63,10 @@ The selected-apartment panel remains visible while scrolling so the test case an
 
 Price uses a fixed priority of 5 with its `2×` multiplier, giving it an effective aggregate weight of 10. Its slider does not change that weight.
 
+For other features, effective weight is `importance × built-in multiplier`. For example, bedrooms at importance 3 have weight `3 × 1.5 = 4.5`, while an amenity at importance 5 has weight `5 × 1 = 5`. The core multiplier makes bedrooms and bathrooms heavier at the same importance setting; it does not guarantee that a medium-importance room preference outweighs a maximum-importance amenity.
+
+Because the aggregate is normalized, a passing binary amenity always scores 5/5. Changing its importance changes how costly absence would be, but does not award a bonus merely because the apartment contains the amenity. This prevents users from increasing scores simply by selecting more already-present features.
+
 ### Price
 
 - Target rent scores 5/5.
@@ -73,9 +78,13 @@ Price uses a fixed priority of 5 with its `2×` multiplier, giving it an effecti
 
 ### Bedrooms and bathrooms
 
-- Bedrooms: target = 5; one short = 1; more than one short = 0; one or more extra = 7.
-- Bathrooms: target = 5; half short = 3.5; one short = 2; more than one short = 0; half extra = 6; one or more extra = 7.
+- Bedrooms: target = 5; one short = -2; every additional bedroom short subtracts another 7; one or more extra = 7.
+- Bathrooms: target = 5; half short = -2; every additional half-bath short subtracts another 3.5 (so one short = -5.5); half extra = 6; one or more extra = 7.
+- Room deficits are intentionally not capped. A severely undersized apartment should not offset its mismatch merely by being much cheaper. The final match score is floored at 0.
+- Signed room utilities are multiplied by importance like positive utilities. Low importance therefore makes a room deficit a relatively small deduction; high importance makes the same deficit substantially more damaging. A must-have failure invokes the global zero-score veto.
+- Other preferences remain nonnegative for now: continuous features already express misses through decay, binary absence earns 0, and a failed must-have invokes the global veto.
 - The explicit steps reflect how people usually reason about room counts more closely than a smooth decay curve.
+- Bedroom and bathroom diagnostic graphs always use a fixed x-axis from 0 through 4 so step functions remain visually comparable when the target changes.
 
 ### Living space
 

@@ -8,7 +8,7 @@
 - [[streeteasy-provider-api]]
 - [[mvp-implementation]]
 
-**Last updated**: 2026-06-03.
+**Last updated**: 2026-07-13.
 
 ---
 
@@ -58,14 +58,22 @@ The separate model lab uses importance values 1-5 as aggregate weights. Position
 
 Bedrooms and bathrooms use explicit shortfall utilities rather than continuous decay curves:
 
-- Bedrooms: matches the target = 5; one bedroom short = 1; more than one bedroom short = 0; at least one extra bedroom = 7, capped.
-- Bathrooms: matches the target = 5; 0.5 bathroom short = 3.5; one bathroom short = 2; more than one bathroom short = 0; 0.5 extra bathroom = 6; at least one extra bathroom = 7, capped.
+- Bedrooms: matches the target = 5; one bedroom short = -2; each additional missing bedroom subtracts another 7; at least one extra bedroom = 7, capped.
+- Bathrooms: matches the target = 5; 0.5 bathroom short = -2; each additional missing half-bath subtracts another 3.5 (so one bathroom short = -5.5); 0.5 extra bathroom = 6; at least one extra bathroom = 7, capped.
+
+Bedroom and bathroom deficits are signed and uncapped because room count is a functional constraint: a much cheaper one-bedroom should not rank alongside a suitable two-bedroom simply because price generated a bonus. The final aggregate match score is floored at 0. Other feature utilities remain nonnegative until testing shows a similarly strong reason for them to subtract rather than merely earn zero.
 
 Price uses a smooth shifted logistic curve anchored at 5 when rent equals the user's target. Cheaper rent can earn up to 7/5, while increasingly expensive rent approaches 0. Aggregate normalization continues to use 5 as ordinary full satisfaction, so bonuses can push the final match score above 100.
 
 Living space uses the same bounded value model in the favorable direction: the target square footage scores 5/5, additional space rises smoothly toward a capped 7/5, and smaller apartments decline smoothly toward 0. Unknown square footage remains unknown rather than being treated as zero.
 
 The aggregate display reports both earned and possible weighted points so a larger weight is not mistaken for a better feature result.
+
+The aggregate is a normalized weighted average. A feature that scores exactly 5/5 adds the same proportion to the numerator and denominator, so increasing its importance does not itself raise the match percentage. For example, a present elevator contributes 10/10 at importance 2 and 25/25 at importance 5. Importance determines the effect of a miss or bonus; it is not an extra reward for selecting a feature the apartment already has.
+
+For non-price features, effective weight is `importance × built-in multiplier`. Bedrooms and bathrooms therefore have weight 4.5 at importance 3 (`3 × 1.5`), while an amenity has weight 5 at importance 5 (`5 × 1`). The room multiplier gives core room counts more influence at equal importance settings but does not override a higher user-selected amenity importance.
+
+Negative bedroom and bathroom utilities use the same importance scaling as positive utilities. This intentionally allows a low-importance room shortfall to make a small deduction and a high-importance shortfall to make a large deduction. The diagnostic x-axis for both room-count step functions is fixed at 0, 1, 2, 3, and 4 for consistent visual comparison.
 
 ## V1 Ranking Inputs
 

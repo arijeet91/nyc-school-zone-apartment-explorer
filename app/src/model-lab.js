@@ -5,8 +5,8 @@ const PRICE_TOLERANCE_PERCENT = { 1: 0.10, 2: 0.075, 3: 0.05, 4: 0.025, 5: 0 };
 
 const featureDefinitions = [
   { id: "price", label: "Monthly rent", description: "Firmness controls only the penalty above budget · built-in weight 2×", targetLabel: "Target rent", defaultTarget: 5000, min: 500, step: 100, unit: "$", direction: "max", scoring: "price_logistic", tolerance: target => target * 0.05, domainBelowPercent: 0.20, domainAbovePercent: 0.10, baseWeight: 2, fixedCoreWeight: true, maxUtility: 7, curve: true },
-  { id: "bedrooms", label: "Bedrooms", description: "Discrete: one short = 1; target = 5; one extra = 7 · built-in weight 1.5×", targetLabel: "Desired bedrooms", defaultTarget: 2, min: 0, max: 10, step: 1, direction: "min", scoring: "bedroom_steps", baseWeight: 1.5, maxUtility: 7, curve: true },
-  { id: "bathrooms", label: "Bathrooms", description: "Discrete: one short = 2; target = 5; one extra = 7 · built-in weight 1.5×", targetLabel: "Desired bathrooms", defaultTarget: 1.5, min: 1, max: 10, step: 0.5, direction: "min", scoring: "bathroom_steps", baseWeight: 1.5, maxUtility: 7, curve: true },
+  { id: "bedrooms", label: "Bedrooms", description: "Signed steps: one short = −2; each additional bedroom short subtracts 7 more · built-in weight 1.5×", targetLabel: "Desired bedrooms", defaultTarget: 2, min: 0, max: 10, step: 1, direction: "min", scoring: "bedroom_steps", baseWeight: 1.5, maxUtility: 7, signedPenalty: true, curve: true },
+  { id: "bathrooms", label: "Bathrooms", description: "Signed steps: half short = −2; each additional half-bath short subtracts 3.5 more · built-in weight 1.5×", targetLabel: "Desired bathrooms", defaultTarget: 1.5, min: 1, max: 10, step: 0.5, direction: "min", scoring: "bathroom_steps", baseWeight: 1.5, maxUtility: 7, signedPenalty: true, curve: true },
   { id: "sqft", label: "Living space", description: "20% relative sensitivity · chart spans −20% to +40% · built-in weight 1×", targetLabel: "Target square feet", defaultTarget: 1000, min: 100, step: 50, suffix: "sq ft", direction: "min", scoring: "space_logistic", tolerance: target => target * 0.20, domainBelowPercent: 0.20, domainAbovePercent: 0.40, baseWeight: 1, maxUtility: 7, curve: true },
   { id: "school_distance", label: "Distance to PS 9", description: "Straight-line maximum", targetLabel: "Maximum distance", defaultTarget: 0.5, min: 0.1, max: 5, step: 0.1, suffix: "miles", direction: "max", scale: () => 0.45, curve: true },
   { id: "neighborhood", label: "Neighborhood", description: "Categorical match", targetLabel: "Preferred neighborhood", defaultTarget: "Upper West Side", direction: "match", curve: false },
@@ -101,17 +101,14 @@ function featureUtility(actual, target, feature, importance = 3) {
   if (feature.scoring === "bedroom_steps") {
     if (actual >= Number(target) + 1) return 7;
     if (miss <= 0) return 5;
-    if (miss <= 1) return 1;
-    return 0;
+    return 5 - 7 * Math.ceil(miss);
   }
   if (feature.scoring === "bathroom_steps") {
     const surplus = actual - Number(target);
     if (surplus >= 1) return 7;
     if (surplus >= 0.5) return 6;
     if (miss <= 0) return 5;
-    if (miss <= 0.5) return 3.5;
-    if (miss <= 1) return 2;
-    return 0;
+    return 1.5 - 3.5 * Math.ceil(miss / 0.5);
   }
   const scale = feature.scale(Number(target));
   return 5 * Math.exp(-((miss / scale) ** 2));
@@ -144,7 +141,8 @@ function scoreListing(listing) {
   });
 
   const rawScore = knownWeight ? (weightedPoints / (5 * knownWeight)) * 100 : null;
-  const score = !eligible && requirementCount ? 0 : rawScore;
+  const flooredScore = rawScore === null ? null : Math.max(0, rawScore);
+  const score = !eligible && requirementCount ? 0 : flooredScore;
   const coverage = selectedWeight ? (results.reduce((sum, result) => sum + (result.utility === null ? 0 : result.weight), 0) / selectedWeight) * 100 : null;
   return { results, score, rawScore, coverage, eligible, requirementCount, weightedPoints, knownWeight };
 }
@@ -223,8 +221,7 @@ function curveDomain(feature, target) {
   if (feature.domainBelowPercent !== undefined && feature.domainAbovePercent !== undefined) {
     return [Math.max(0, numericTarget * (1 - feature.domainBelowPercent)), numericTarget * (1 + feature.domainAbovePercent)];
   }
-  if (feature.scoring === "bedroom_steps") return [Math.max(0, numericTarget - 2.5), numericTarget + 1];
-  if (feature.scoring === "bathroom_steps") return [Math.max(0, numericTarget - 2), numericTarget + 0.75];
+  if (feature.scoring === "bedroom_steps" || feature.scoring === "bathroom_steps") return [0, 4];
   if (feature.direction === "max") return [Math.max(0, numericTarget - feature.scale(numericTarget) * 0.8), numericTarget + feature.scale(numericTarget) * 2.2];
   return [Math.max(0, numericTarget - feature.scale(numericTarget) * 2.2), numericTarget + feature.scale(numericTarget) * 0.8];
 }
@@ -245,12 +242,13 @@ function renderCurve(scored) {
   const width = 760, height = 260, left = 54, right = 22, top = 22, bottom = 42;
   const plotWidth = width - left - right, plotHeight = height - top - bottom;
   const x = value => left + ((value - domainMin) / (domainMax - domainMin)) * plotWidth;
-  const utilityMax = Math.max(5, feature.maxUtility || 5);
-  const y = value => top + (1 - value / utilityMax) * plotHeight;
   const points = Array.from({ length: 101 }, (_, index) => {
     const value = domainMin + ((domainMax - domainMin) * index) / 100;
     return [value, featureUtility(value, preference.target, feature, preference.importance)];
   });
+  const utilityMin = Math.min(0, Math.floor(Math.min(...points.map(([, utility]) => utility))));
+  const utilityMax = Math.max(5, feature.maxUtility || 5, Math.ceil(Math.max(...points.map(([, utility]) => utility))));
+  const y = value => top + ((utilityMax - value) / (utilityMax - utilityMin)) * plotHeight;
   const usesSteps = feature.scoring === "bedroom_steps" || feature.scoring === "bathroom_steps";
   const path = usesSteps
     ? points.reduce((commands, [value, utility], index) => {
@@ -262,8 +260,16 @@ function renderCurve(scored) {
   const actualX = actualInDomain ? x(Math.min(domainMax, Math.max(domainMin, result.actual))) : null;
   const actualY = actualInDomain ? y(result.utility) : null;
   const labelsAreClose = actualInDomain && Math.abs(actualX - x(Number(preference.target))) < 90;
-  const tickValues = Array.from({ length: Math.ceil(utilityMax) + 1 }, (_, index) => index);
-  const xTicks = feature.domainBelowPercent !== undefined ? [domainMin, Number(preference.target), domainMax] : [domainMin, (domainMin + domainMax) / 2, domainMax];
+  const tickStep = utilityMin < -7 ? 2 : 1;
+  const tickValues = [];
+  for (let value = Math.ceil(utilityMin / tickStep) * tickStep; value <= utilityMax; value += tickStep) tickValues.push(value);
+  if (!tickValues.includes(0)) tickValues.push(0);
+  tickValues.sort((a, b) => a - b);
+  const xTicks = usesSteps
+    ? [0, 1, 2, 3, 4]
+    : feature.domainBelowPercent !== undefined
+      ? [domainMin, Number(preference.target), domainMax]
+      : [domainMin, (domainMin + domainMax) / 2, domainMax];
   const formatTick = value => {
     if (feature.domainBelowPercent !== undefined) {
       const delta = Math.round(((value / Number(preference.target)) - 1) * 100);
@@ -288,7 +294,7 @@ function renderCurve(scored) {
       <path class="curve-line" d="${path}"/>
       ${actualInDomain ? `<line class="actual-line" x1="${actualX}" y1="${actualY}" x2="${actualX}" y2="${height - bottom}"/><circle class="actual-dot" cx="${actualX}" cy="${actualY}" r="6"/><text class="chart-value" x="${actualX + (labelsAreClose ? 8 : 0)}" y="${labelsAreClose ? top + 30 : Math.max(top + 14, actualY - 12)}" text-anchor="${labelsAreClose ? "start" : "middle"}">Apartment ${result.utility.toFixed(2)}</text>` : ""}
       ${xTicks.map(value => `<text class="chart-label" x="${x(value)}" y="${height - 14}" text-anchor="middle">${formatTick(value)}</text>`).join("")}
-      <text class="chart-label" x="14" y="${top + plotHeight / 2}" transform="rotate(-90 14 ${top + plotHeight / 2})" text-anchor="middle">Feature utility (0–${utilityMax})</text>
+      <text class="chart-label" x="14" y="${top + plotHeight / 2}" transform="rotate(-90 14 ${top + plotHeight / 2})" text-anchor="middle">Feature utility (${utilityMin}–${utilityMax})</text>
     </svg>`;
 }
 
@@ -302,8 +308,12 @@ function renderContribution(scored) {
     const weight = result.weight;
     const contribution = result.utility === null ? null : result.utility * weight;
     const displayMaximum = Math.max(5, result.feature.maxUtility || 5);
-    const width = result.utility === null ? 0 : (result.utility / displayMaximum) * 100;
-    const baselineWidth = (5 / displayMaximum) * 100;
+    const signedMinimum = result.feature.signedPenalty ? Math.min(-14, result.utility ?? 0) : 0;
+    const zeroPosition = ((0 - signedMinimum) / (displayMaximum - signedMinimum)) * 100;
+    const utilityPosition = result.utility === null ? zeroPosition : ((result.utility - signedMinimum) / (displayMaximum - signedMinimum)) * 100;
+    const barLeft = result.feature.signedPenalty ? Math.min(zeroPosition, utilityPosition) : 0;
+    const width = result.utility === null ? 0 : result.feature.signedPenalty ? Math.abs(utilityPosition - zeroPosition) : (result.utility / displayMaximum) * 100;
+    const baselineWidth = result.feature.signedPenalty ? ((5 - signedMinimum) / (displayMaximum - signedMinimum)) * 100 : (5 / displayMaximum) * 100;
     const possible = 5 * weight;
     const value = result.utility === null
         ? "Unknown · not scored"
@@ -313,12 +323,14 @@ function renderContribution(scored) {
     return `
       <div class="contribution-row">
         <div class="contribution-name"><strong>${result.feature.label}</strong><span>${result.required ? `Requirement · weight ${weight}` : `Weight ${weight}`}</span></div>
-        <div class="bar-track" aria-label="${result.feature.label} utility ${result.utility === null ? "unknown" : result.utility.toFixed(2)} relative to ordinary satisfaction of 5"><div class="bar-fill${result.utility === null ? " is-unknown" : ""}${result.required ? " is-required" : ""}${result.utility > 5 ? " is-bonus" : ""}" style="width:${width}%"></div>${displayMaximum > 5 ? `<span class="bar-baseline" style="left:${baselineWidth}%" aria-hidden="true"></span>` : ""}</div>
+        <div class="bar-track" aria-label="${result.feature.label} utility ${result.utility === null ? "unknown" : result.utility.toFixed(2)} relative to ordinary satisfaction of 5"><div class="bar-fill${result.utility === null ? " is-unknown" : ""}${result.required ? " is-required" : ""}${result.utility > 5 ? " is-bonus" : ""}${result.utility < 0 ? " is-negative" : ""}" style="left:${barLeft}%;width:${width}%"></div>${result.feature.signedPenalty ? `<span class="bar-zero" style="left:${zeroPosition}%" aria-hidden="true"></span>` : ""}${displayMaximum > 5 ? `<span class="bar-baseline" style="left:${baselineWidth}%" aria-hidden="true"></span>` : ""}</div>
         <div class="contribution-value">${value}</div>
       </div>`;
   }).join("");
   scoreFormula.textContent = !scored.eligible && scored.requirementCount
     ? `Must-have veto · calculated score ${scored.rawScore === null ? "—" : Math.round(scored.rawScore)} becomes 0`
+    : scored.rawScore !== null && scored.rawScore < 0
+      ? `Score floor · calculated score ${Math.round(scored.rawScore)} becomes 0`
     : scored.knownWeight
       ? `${scored.weightedPoints.toFixed(2)} weighted points ÷ ${scored.knownWeight} weight ÷ 5`
       : "Unknown evidence does not enter the weighted average";
