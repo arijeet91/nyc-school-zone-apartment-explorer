@@ -27,6 +27,14 @@ V1 ranking should use the data already available in the app and focus on locatio
 - Building type.
 - Availability date and photos from richer memo23-style raw data, if we later canonicalize it.
 
+### PS 9 synthetic amenity pilot
+
+The model lab now includes binary amenities that are visibly labeled **Synthetic**. These are prototype inputs, not observed listing facts. For each listing and amenity, a deterministic pseudo-random draw is compared with:
+
+`p = clamp(base prevalence + price effect × (PS 9 price percentile − 0.5), 0.02, 0.95)`
+
+Higher-priced PS 9 listings are therefore more likely, but never guaranteed, to receive a value of `true`. The base prevalence and price effect are set separately for every amenity. Generated records live separately from sourced listing data in `app/public/data/ps9_synthetic_amenities.json`.
+
 ## Preference Model
 
 Keep the product model as:
@@ -36,6 +44,28 @@ Keep the product model as:
 - Unknown/blank amenity values count as absent.
 
 This is explainable and recruiter-friendly because it mirrors real apartment tradeoffs while avoiding fake ML before user behavior data exists.
+
+### Model-lab scoring rules
+
+- Price uses a tolerance equal to 5% of the user's target rent. Its diagnostic chart spans 20% below through 10% above the target.
+- Living space uses a tolerance equal to 20% of the user's target square footage. Its diagnostic chart spans 20% below through 40% above the target.
+- Because these parameters are percentages, changing the target preserves the curve's relative shape instead of keeping a fixed dollar or square-foot interval.
+- Price has a fixed effective scoring weight of 10 (`2×` core multiplier applied to a fixed priority of 5). Its slider controls overspend tolerance rather than aggregate weight: 10%, 7.5%, 5%, 2.5%, near-zero, then a hard “Must stay under” requirement.
+- The cheaper-than-target bonus always uses the same 5% curve tolerance, regardless of budget firmness.
+- Bedrooms and bathrooms carry a `1.5×` built-in weight. Living space, location preferences, and amenities carry `1×`.
+
+The separate model lab uses importance values 1-5 as aggregate weights. Position 6 is a must-have requirement and does not act as a larger weight.
+
+Bedrooms and bathrooms use explicit shortfall utilities rather than continuous decay curves:
+
+- Bedrooms: matches the target = 5; one bedroom short = 1; more than one bedroom short = 0; at least one extra bedroom = 7, capped.
+- Bathrooms: matches the target = 5; 0.5 bathroom short = 3.5; one bathroom short = 2; more than one bathroom short = 0; 0.5 extra bathroom = 6; at least one extra bathroom = 7, capped.
+
+Price uses a smooth shifted logistic curve anchored at 5 when rent equals the user's target. Cheaper rent can earn up to 7/5, while increasingly expensive rent approaches 0. Aggregate normalization continues to use 5 as ordinary full satisfaction, so bonuses can push the final match score above 100.
+
+Living space uses the same bounded value model in the favorable direction: the target square footage scores 5/5, additional space rises smoothly toward a capped 7/5, and smaller apartments decline smoothly toward 0. Unknown square footage remains unknown rather than being treated as zero.
+
+The aggregate display reports both earned and possible weighted points so a larger weight is not mistaken for a better feature result.
 
 ## V1 Ranking Inputs
 

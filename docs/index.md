@@ -8,6 +8,7 @@ This folder explains the project as a small data product: source ingestion, cano
 - [MVP implementation](mvp-implementation.md) - current app behavior, generated files, and validation notes.
 - [School-zone product justification](school-zone-product-justification.md) - why official catchment matching matters more than nearest-school proximity.
 - [Ranking methodology](ranking-methodology.md) - preference model, feature backlog, and evaluation approach.
+- [Apartment Ranking Model Lab](model-lab.md) - visual model-design workflow, settled scoring choices, and AI-assisted iteration rationale.
 - [GitHub publication notes](github-publication.md) - public repo framing and fair-housing risk notes.
 
 ## School Data

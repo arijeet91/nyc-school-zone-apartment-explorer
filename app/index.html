@@ -23,14 +23,30 @@
         <label class="control-label" for="schoolSelect">School</label>
         <select id="schoolSelect" class="school-select"></select>
 
-        <section class="panel school-panel" aria-labelledby="schoolHeading">
-          <div class="panel-heading">
-            <p class="eyebrow">Selected school</p>
-            <h2 id="schoolHeading">Loading...</h2>
-          </div>
-          <dl class="profile-grid" id="schoolProfile"></dl>
-          <p class="zone-warning" id="zoneWarning" hidden></p>
-        </section>
+        <div class="sidebar-top-pane">
+          <section class="panel preference-panel" aria-labelledby="preferenceHeading">
+            <div class="panel-heading preference-heading">
+              <div>
+                <p class="eyebrow">Personal ranker</p>
+                <h2 id="preferenceHeading">What matters to you?</h2>
+              </div>
+              <span class="selection-count" id="selectionCount">0 selected</span>
+            </div>
+            <p class="preference-intro">
+              Select a feature, set your target, then choose how strongly apartments should be penalized for missing it.
+            </p>
+            <div class="feature-list" id="featureList"></div>
+          </section>
+
+          <section class="panel school-panel" aria-labelledby="schoolHeading">
+            <div class="panel-heading">
+              <p class="eyebrow">Selected school</p>
+              <h2 id="schoolHeading">Loading...</h2>
+            </div>
+            <dl class="profile-grid" id="schoolProfile"></dl>
+            <p class="zone-warning" id="zoneWarning" hidden></p>
+          </section>
+        </div>
 
         <section class="panel listings-panel" aria-labelledby="listingsHeading">
           <div class="panel-heading">

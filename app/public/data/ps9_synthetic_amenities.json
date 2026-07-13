@@ -1,0 +1,2231 @@
+{
+  "metadata": {
+    "synthetic": true,
+    "school_dbn": "03M009",
+    "version": 1,
+    "generation_seed_version": 6,
+    "listing_count": 77,
+    "formula": "p = clamp(base_prevalence + price_effect * (price_percentile - 0.5), 0.02, 0.95)",
+    "note": "Prototype-only synthetic values. Not sourced from listing descriptions.",
+    "amenities": [
+      {
+        "id": "in_unit_laundry",
+        "label": "In-unit washer/dryer",
+        "basePrevalence": 0.18,
+        "priceEffect": 0.3
+      },
+      {
+        "id": "elevator",
+        "label": "Elevator",
+        "basePrevalence": 0.5,
+        "priceEffect": 0.34
+      },
+      {
+        "id": "doorman",
+        "label": "Doorman",
+        "basePrevalence": 0.28,
+        "priceEffect": 0.4
+      },
+      {
+        "id": "dishwasher",
+        "label": "Dishwasher",
+        "basePrevalence": 0.48,
+        "priceEffect": 0.3
+      },
+      {
+        "id": "balcony",
+        "label": "Balcony / private outdoor space",
+        "basePrevalence": 0.12,
+        "priceEffect": 0.18
+      },
+      {
+        "id": "pets_allowed",
+        "label": "Pets allowed",
+        "basePrevalence": 0.55,
+        "priceEffect": 0.14
+      },
+      {
+        "id": "air_conditioning",
+        "label": "Air conditioning",
+        "basePrevalence": 0.42,
+        "priceEffect": 0.3
+      },
+      {
+        "id": "gym",
+        "label": "Gym",
+        "basePrevalence": 0.22,
+        "priceEffect": 0.38
+      },
+      {
+        "id": "roof_deck",
+        "label": "Roof deck",
+        "basePrevalence": 0.18,
+        "priceEffect": 0.3
+      },
+      {
+        "id": "parking",
+        "label": "Parking",
+        "basePrevalence": 0.06,
+        "priceEffect": 0.12
+      }
+    ]
+  },
+  "records": {
+    "89699c6f494813f5b11300df": {
+      "price": 2495,
+      "price_percentile": 0,
+      "amenities": {
+        "in_unit_laundry": false,
+        "elevator": false,
+        "doorman": false,
+        "dishwasher": true,
+        "balcony": false,
+        "pets_allowed": false,
+        "air_conditioning": false,
+        "gym": false,
+        "roof_deck": false,
+        "parking": false
+      },
+      "probabilities": {
+        "in_unit_laundry": 0.03,
+        "elevator": 0.33,
+        "doorman": 0.08,
+        "dishwasher": 0.33,
+        "balcony": 0.03,
+        "pets_allowed": 0.48,
+        "air_conditioning": 0.27,
+        "gym": 0.03,
+        "roof_deck": 0.03,
+        "parking": 0.02
+      }
+    },
+    "ec8a449a9cf323832dd12764": {
+      "price": 2550,
+      "price_percentile": 0.0132,
+      "amenities": {
+        "in_unit_laundry": false,
+        "elevator": false,
+        "doorman": false,
+        "dishwasher": false,
+        "balcony": false,
+        "pets_allowed": false,
+        "air_conditioning": true,
+        "gym": false,
+        "roof_deck": false,
+        "parking": false
+      },
+      "probabilities": {
+        "in_unit_laundry": 0.0339,
+        "elevator": 0.3345,
+        "doorman": 0.0853,
+        "dishwasher": 0.3339,
+        "balcony": 0.0324,
+        "pets_allowed": 0.4818,
+        "air_conditioning": 0.2739,
+        "gym": 0.035,
+        "roof_deck": 0.0339,
+        "parking": 0.02
+      }
+    },
+    "194e17e5e32e5ed13266f848": {
+      "price": 2600,
+      "price_percentile": 0.0263,
+      "amenities": {
+        "in_unit_laundry": false,
+        "elevator": false,
+        "doorman": false,
+        "dishwasher": true,
+        "balcony": false,
+        "pets_allowed": true,
+        "air_conditioning": false,
+        "gym": false,
+        "roof_deck": false,
+        "parking": false
+      },
+      "probabilities": {
+        "in_unit_laundry": 0.0379,
+        "elevator": 0.3389,
+        "doorman": 0.0905,
+        "dishwasher": 0.3379,
+        "balcony": 0.0347,
+        "pets_allowed": 0.4837,
+        "air_conditioning": 0.2779,
+        "gym": 0.04,
+        "roof_deck": 0.0379,
+        "parking": 0.02
+      }
+    },
+    "17138717bf6bbb29a64f3397": {
+      "price": 2665,
+      "price_percentile": 0.0395,
+      "amenities": {
+        "in_unit_laundry": false,
+        "elevator": false,
+        "doorman": false,
+        "dishwasher": true,
+        "balcony": false,
+        "pets_allowed": true,
+        "air_conditioning": false,
+        "gym": false,
+        "roof_deck": false,
+        "parking": false
+      },
+      "probabilities": {
+        "in_unit_laundry": 0.0418,
+        "elevator": 0.3434,
+        "doorman": 0.0958,
+        "dishwasher": 0.3418,
+        "balcony": 0.0371,
+        "pets_allowed": 0.4855,
+        "air_conditioning": 0.2818,
+        "gym": 0.045,
+        "roof_deck": 0.0418,
+        "parking": 0.02
+      }
+    },
+    "d331c2711d26460578d09725": {
+      "price": 2750,
+      "price_percentile": 0.0658,
+      "amenities": {
+        "in_unit_laundry": false,
+        "elevator": false,
+        "doorman": false,
+        "dishwasher": true,
+        "balcony": false,
+        "pets_allowed": false,
+        "air_conditioning": false,
+        "gym": false,
+        "roof_deck": false,
+        "parking": false
+      },
+      "probabilities": {
+        "in_unit_laundry": 0.0497,
+        "elevator": 0.3524,
+        "doorman": 0.1063,
+        "dishwasher": 0.3497,
+        "balcony": 0.0418,
+        "pets_allowed": 0.4892,
+        "air_conditioning": 0.2897,
+        "gym": 0.055,
+        "roof_deck": 0.0497,
+        "parking": 0.02
+      }
+    },
+    "5ed47a2e3a32297b1639c4a6": {
+      "price": 2750,
+      "price_percentile": 0.0658,
+      "amenities": {
+        "in_unit_laundry": false,
+        "elevator": true,
+        "doorman": true,
+        "dishwasher": false,
+        "balcony": true,
+        "pets_allowed": true,
+        "air_conditioning": false,
+        "gym": false,
+        "roof_deck": false,
+        "parking": false
+      },
+      "probabilities": {
+        "in_unit_laundry": 0.0497,
+        "elevator": 0.3524,
+        "doorman": 0.1063,
+        "dishwasher": 0.3497,
+        "balcony": 0.0418,
+        "pets_allowed": 0.4892,
+        "air_conditioning": 0.2897,
+        "gym": 0.055,
+        "roof_deck": 0.0497,
+        "parking": 0.02
+      }
+    },
+    "da5d86e84b373126637f5649": {
+      "price": 2750,
+      "price_percentile": 0.0658,
+      "amenities": {
+        "in_unit_laundry": false,
+        "elevator": true,
+        "doorman": false,
+        "dishwasher": false,
+        "balcony": false,
+        "pets_allowed": true,
+        "air_conditioning": false,
+        "gym": false,
+        "roof_deck": false,
+        "parking": false
+      },
+      "probabilities": {
+        "in_unit_laundry": 0.0497,
+        "elevator": 0.3524,
+        "doorman": 0.1063,
+        "dishwasher": 0.3497,
+        "balcony": 0.0418,
+        "pets_allowed": 0.4892,
+        "air_conditioning": 0.2897,
+        "gym": 0.055,
+        "roof_deck": 0.0497,
+        "parking": 0.02
+      }
+    },
+    "43a954434975fc3417b4d5b4": {
+      "price": 2800,
+      "price_percentile": 0.0987,
+      "amenities": {
+        "in_unit_laundry": false,
+        "elevator": false,
+        "doorman": false,
+        "dishwasher": true,
+        "balcony": false,
+        "pets_allowed": true,
+        "air_conditioning": true,
+        "gym": false,
+        "roof_deck": false,
+        "parking": false
+      },
+      "probabilities": {
+        "in_unit_laundry": 0.0596,
+        "elevator": 0.3636,
+        "doorman": 0.1195,
+        "dishwasher": 0.3596,
+        "balcony": 0.0478,
+        "pets_allowed": 0.4938,
+        "air_conditioning": 0.2996,
+        "gym": 0.0675,
+        "roof_deck": 0.0596,
+        "parking": 0.02
+      }
+    },
+    "58dd765349ab3ebfc1f5165b": {
+      "price": 2800,
+      "price_percentile": 0.0987,
+      "amenities": {
+        "in_unit_laundry": false,
+        "elevator": true,
+        "doorman": true,
+        "dishwasher": false,
+        "balcony": false,
+        "pets_allowed": false,
+        "air_conditioning": false,
+        "gym": false,
+        "roof_deck": false,
+        "parking": false
+      },
+      "probabilities": {
+        "in_unit_laundry": 0.0596,
+        "elevator": 0.3636,
+        "doorman": 0.1195,
+        "dishwasher": 0.3596,
+        "balcony": 0.0478,
+        "pets_allowed": 0.4938,
+        "air_conditioning": 0.2996,
+        "gym": 0.0675,
+        "roof_deck": 0.0596,
+        "parking": 0.02
+      }
+    },
+    "30dab4d7c04de2f51ca6bc67": {
+      "price": 2895,
+      "price_percentile": 0.1184,
+      "amenities": {
+        "in_unit_laundry": false,
+        "elevator": false,
+        "doorman": false,
+        "dishwasher": false,
+        "balcony": false,
+        "pets_allowed": false,
+        "air_conditioning": false,
+        "gym": false,
+        "roof_deck": false,
+        "parking": false
+      },
+      "probabilities": {
+        "in_unit_laundry": 0.0655,
+        "elevator": 0.3703,
+        "doorman": 0.1274,
+        "dishwasher": 0.3655,
+        "balcony": 0.0513,
+        "pets_allowed": 0.4966,
+        "air_conditioning": 0.3055,
+        "gym": 0.075,
+        "roof_deck": 0.0655,
+        "parking": 0.02
+      }
+    },
+    "a51780a886767ff3263db4dc": {
+      "price": 2900,
+      "price_percentile": 0.1382,
+      "amenities": {
+        "in_unit_laundry": false,
+        "elevator": true,
+        "doorman": false,
+        "dishwasher": true,
+        "balcony": false,
+        "pets_allowed": false,
+        "air_conditioning": false,
+        "gym": false,
+        "roof_deck": false,
+        "parking": true
+      },
+      "probabilities": {
+        "in_unit_laundry": 0.0714,
+        "elevator": 0.377,
+        "doorman": 0.1353,
+        "dishwasher": 0.3714,
+        "balcony": 0.0549,
+        "pets_allowed": 0.4993,
+        "air_conditioning": 0.3114,
+        "gym": 0.0825,
+        "roof_deck": 0.0714,
+        "parking": 0.02
+      }
+    },
+    "8ad833d2296fa31822741ece": {
+      "price": 2900,
+      "price_percentile": 0.1382,
+      "amenities": {
+        "in_unit_laundry": false,
+        "elevator": true,
+        "doorman": false,
+        "dishwasher": true,
+        "balcony": false,
+        "pets_allowed": false,
+        "air_conditioning": false,
+        "gym": false,
+        "roof_deck": false,
+        "parking": false
+      },
+      "probabilities": {
+        "in_unit_laundry": 0.0714,
+        "elevator": 0.377,
+        "doorman": 0.1353,
+        "dishwasher": 0.3714,
+        "balcony": 0.0549,
+        "pets_allowed": 0.4993,
+        "air_conditioning": 0.3114,
+        "gym": 0.0825,
+        "roof_deck": 0.0714,
+        "parking": 0.02
+      }
+    },
+    "23d66f0b006012321faf7ec0": {
+      "price": 2920,
+      "price_percentile": 0.1579,
+      "amenities": {
+        "in_unit_laundry": false,
+        "elevator": false,
+        "doorman": false,
+        "dishwasher": false,
+        "balcony": false,
+        "pets_allowed": false,
+        "air_conditioning": false,
+        "gym": false,
+        "roof_deck": false,
+        "parking": false
+      },
+      "probabilities": {
+        "in_unit_laundry": 0.0774,
+        "elevator": 0.3837,
+        "doorman": 0.1432,
+        "dishwasher": 0.3774,
+        "balcony": 0.0584,
+        "pets_allowed": 0.5021,
+        "air_conditioning": 0.3174,
+        "gym": 0.09,
+        "roof_deck": 0.0774,
+        "parking": 0.02
+      }
+    },
+    "2f626cfab9f4f433ad978f72": {
+      "price": 2995,
+      "price_percentile": 0.1711,
+      "amenities": {
+        "in_unit_laundry": true,
+        "elevator": false,
+        "doorman": false,
+        "dishwasher": false,
+        "balcony": false,
+        "pets_allowed": false,
+        "air_conditioning": false,
+        "gym": false,
+        "roof_deck": false,
+        "parking": false
+      },
+      "probabilities": {
+        "in_unit_laundry": 0.0813,
+        "elevator": 0.3882,
+        "doorman": 0.1484,
+        "dishwasher": 0.3813,
+        "balcony": 0.0608,
+        "pets_allowed": 0.5039,
+        "air_conditioning": 0.3213,
+        "gym": 0.095,
+        "roof_deck": 0.0813,
+        "parking": 0.0205
+      }
+    },
+    "e8c5ebb45d186e7e9e7984ad": {
+      "price": 3000,
+      "price_percentile": 0.1908,
+      "amenities": {
+        "in_unit_laundry": false,
+        "elevator": true,
+        "doorman": false,
+        "dishwasher": false,
+        "balcony": false,
+        "pets_allowed": true,
+        "air_conditioning": false,
+        "gym": true,
+        "roof_deck": false,
+        "parking": false
+      },
+      "probabilities": {
+        "in_unit_laundry": 0.0872,
+        "elevator": 0.3949,
+        "doorman": 0.1563,
+        "dishwasher": 0.3872,
+        "balcony": 0.0643,
+        "pets_allowed": 0.5067,
+        "air_conditioning": 0.3272,
+        "gym": 0.1025,
+        "roof_deck": 0.0872,
+        "parking": 0.0229
+      }
+    },
+    "1abea461b97edc9e6d771bbd": {
+      "price": 3000,
+      "price_percentile": 0.1908,
+      "amenities": {
+        "in_unit_laundry": false,
+        "elevator": false,
+        "doorman": false,
+        "dishwasher": false,
+        "balcony": false,
+        "pets_allowed": false,
+        "air_conditioning": true,
+        "gym": false,
+        "roof_deck": false,
+        "parking": false
+      },
+      "probabilities": {
+        "in_unit_laundry": 0.0872,
+        "elevator": 0.3949,
+        "doorman": 0.1563,
+        "dishwasher": 0.3872,
+        "balcony": 0.0643,
+        "pets_allowed": 0.5067,
+        "air_conditioning": 0.3272,
+        "gym": 0.1025,
+        "roof_deck": 0.0872,
+        "parking": 0.0229
+      }
+    },
+    "e83fe57cbf34cf4b2b32f71b": {
+      "price": 3195,
+      "price_percentile": 0.2105,
+      "amenities": {
+        "in_unit_laundry": false,
+        "elevator": true,
+        "doorman": false,
+        "dishwasher": false,
+        "balcony": false,
+        "pets_allowed": true,
+        "air_conditioning": false,
+        "gym": false,
+        "roof_deck": false,
+        "parking": false
+      },
+      "probabilities": {
+        "in_unit_laundry": 0.0932,
+        "elevator": 0.4016,
+        "doorman": 0.1642,
+        "dishwasher": 0.3932,
+        "balcony": 0.0679,
+        "pets_allowed": 0.5095,
+        "air_conditioning": 0.3332,
+        "gym": 0.11,
+        "roof_deck": 0.0932,
+        "parking": 0.0253
+      }
+    },
+    "6125f3bcd07d3749494c3335": {
+      "price": 3200,
+      "price_percentile": 0.2237,
+      "amenities": {
+        "in_unit_laundry": false,
+        "elevator": false,
+        "doorman": false,
+        "dishwasher": false,
+        "balcony": false,
+        "pets_allowed": true,
+        "air_conditioning": false,
+        "gym": false,
+        "roof_deck": false,
+        "parking": false
+      },
+      "probabilities": {
+        "in_unit_laundry": 0.0971,
+        "elevator": 0.4061,
+        "doorman": 0.1695,
+        "dishwasher": 0.3971,
+        "balcony": 0.0703,
+        "pets_allowed": 0.5113,
+        "air_conditioning": 0.3371,
+        "gym": 0.115,
+        "roof_deck": 0.0971,
+        "parking": 0.0268
+      }
+    },
+    "8feb146712490ec8613d56fa": {
+      "price": 3250,
+      "price_percentile": 0.2434,
+      "amenities": {
+        "in_unit_laundry": false,
+        "elevator": false,
+        "doorman": false,
+        "dishwasher": false,
+        "balcony": false,
+        "pets_allowed": false,
+        "air_conditioning": true,
+        "gym": false,
+        "roof_deck": false,
+        "parking": false
+      },
+      "probabilities": {
+        "in_unit_laundry": 0.103,
+        "elevator": 0.4128,
+        "doorman": 0.1774,
+        "dishwasher": 0.403,
+        "balcony": 0.0738,
+        "pets_allowed": 0.5141,
+        "air_conditioning": 0.343,
+        "gym": 0.1225,
+        "roof_deck": 0.103,
+        "parking": 0.0292
+      }
+    },
+    "7ab9c00111f46d5219878196": {
+      "price": 3250,
+      "price_percentile": 0.2434,
+      "amenities": {
+        "in_unit_laundry": false,
+        "elevator": true,
+        "doorman": false,
+        "dishwasher": false,
+        "balcony": false,
+        "pets_allowed": true,
+        "air_conditioning": true,
+        "gym": false,
+        "roof_deck": true,
+        "parking": false
+      },
+      "probabilities": {
+        "in_unit_laundry": 0.103,
+        "elevator": 0.4128,
+        "doorman": 0.1774,
+        "dishwasher": 0.403,
+        "balcony": 0.0738,
+        "pets_allowed": 0.5141,
+        "air_conditioning": 0.343,
+        "gym": 0.1225,
+        "roof_deck": 0.103,
+        "parking": 0.0292
+      }
+    },
+    "1c9bfae150add586e29bf9aa": {
+      "price": 3350,
+      "price_percentile": 0.2632,
+      "amenities": {
+        "in_unit_laundry": false,
+        "elevator": false,
+        "doorman": false,
+        "dishwasher": true,
+        "balcony": false,
+        "pets_allowed": true,
+        "air_conditioning": false,
+        "gym": false,
+        "roof_deck": false,
+        "parking": false
+      },
+      "probabilities": {
+        "in_unit_laundry": 0.1089,
+        "elevator": 0.4195,
+        "doorman": 0.1853,
+        "dishwasher": 0.4089,
+        "balcony": 0.0774,
+        "pets_allowed": 0.5168,
+        "air_conditioning": 0.3489,
+        "gym": 0.13,
+        "roof_deck": 0.1089,
+        "parking": 0.0316
+      }
+    },
+    "48b0abd939e5089a2cbcbab8": {
+      "price": 3400,
+      "price_percentile": 0.2763,
+      "amenities": {
+        "in_unit_laundry": false,
+        "elevator": true,
+        "doorman": false,
+        "dishwasher": false,
+        "balcony": false,
+        "pets_allowed": true,
+        "air_conditioning": true,
+        "gym": false,
+        "roof_deck": false,
+        "parking": false
+      },
+      "probabilities": {
+        "in_unit_laundry": 0.1129,
+        "elevator": 0.4239,
+        "doorman": 0.1905,
+        "dishwasher": 0.4129,
+        "balcony": 0.0797,
+        "pets_allowed": 0.5187,
+        "air_conditioning": 0.3529,
+        "gym": 0.135,
+        "roof_deck": 0.1129,
+        "parking": 0.0332
+      }
+    },
+    "3a21234a75da4cf8d90d7fc3": {
+      "price": 3495,
+      "price_percentile": 0.2895,
+      "amenities": {
+        "in_unit_laundry": false,
+        "elevator": true,
+        "doorman": true,
+        "dishwasher": false,
+        "balcony": false,
+        "pets_allowed": true,
+        "air_conditioning": true,
+        "gym": false,
+        "roof_deck": false,
+        "parking": false
+      },
+      "probabilities": {
+        "in_unit_laundry": 0.1168,
+        "elevator": 0.4284,
+        "doorman": 0.1958,
+        "dishwasher": 0.4168,
+        "balcony": 0.0821,
+        "pets_allowed": 0.5205,
+        "air_conditioning": 0.3568,
+        "gym": 0.14,
+        "roof_deck": 0.1168,
+        "parking": 0.0347
+      }
+    },
+    "68301f1e37ac18782eea9f69": {
+      "price": 3499,
+      "price_percentile": 0.3026,
+      "amenities": {
+        "in_unit_laundry": false,
+        "elevator": true,
+        "doorman": false,
+        "dishwasher": false,
+        "balcony": false,
+        "pets_allowed": false,
+        "air_conditioning": false,
+        "gym": false,
+        "roof_deck": false,
+        "parking": false
+      },
+      "probabilities": {
+        "in_unit_laundry": 0.1208,
+        "elevator": 0.4329,
+        "doorman": 0.2011,
+        "dishwasher": 0.4208,
+        "balcony": 0.0845,
+        "pets_allowed": 0.5224,
+        "air_conditioning": 0.3608,
+        "gym": 0.145,
+        "roof_deck": 0.1208,
+        "parking": 0.0363
+      }
+    },
+    "60f75ba5615772703017c02c": {
+      "price": 3500,
+      "price_percentile": 0.3289,
+      "amenities": {
+        "in_unit_laundry": false,
+        "elevator": true,
+        "doorman": false,
+        "dishwasher": true,
+        "balcony": false,
+        "pets_allowed": true,
+        "air_conditioning": true,
+        "gym": false,
+        "roof_deck": false,
+        "parking": false
+      },
+      "probabilities": {
+        "in_unit_laundry": 0.1287,
+        "elevator": 0.4418,
+        "doorman": 0.2116,
+        "dishwasher": 0.4287,
+        "balcony": 0.0892,
+        "pets_allowed": 0.5261,
+        "air_conditioning": 0.3687,
+        "gym": 0.155,
+        "roof_deck": 0.1287,
+        "parking": 0.0395
+      }
+    },
+    "3a7c18a4ab5978e091458ead": {
+      "price": 3500,
+      "price_percentile": 0.3289,
+      "amenities": {
+        "in_unit_laundry": false,
+        "elevator": false,
+        "doorman": false,
+        "dishwasher": true,
+        "balcony": false,
+        "pets_allowed": false,
+        "air_conditioning": true,
+        "gym": false,
+        "roof_deck": false,
+        "parking": false
+      },
+      "probabilities": {
+        "in_unit_laundry": 0.1287,
+        "elevator": 0.4418,
+        "doorman": 0.2116,
+        "dishwasher": 0.4287,
+        "balcony": 0.0892,
+        "pets_allowed": 0.5261,
+        "air_conditioning": 0.3687,
+        "gym": 0.155,
+        "roof_deck": 0.1287,
+        "parking": 0.0395
+      }
+    },
+    "9af942ddd85308f5e098ba1c": {
+      "price": 3500,
+      "price_percentile": 0.3289,
+      "amenities": {
+        "in_unit_laundry": true,
+        "elevator": true,
+        "doorman": true,
+        "dishwasher": false,
+        "balcony": false,
+        "pets_allowed": false,
+        "air_conditioning": false,
+        "gym": false,
+        "roof_deck": true,
+        "parking": false
+      },
+      "probabilities": {
+        "in_unit_laundry": 0.1287,
+        "elevator": 0.4418,
+        "doorman": 0.2116,
+        "dishwasher": 0.4287,
+        "balcony": 0.0892,
+        "pets_allowed": 0.5261,
+        "air_conditioning": 0.3687,
+        "gym": 0.155,
+        "roof_deck": 0.1287,
+        "parking": 0.0395
+      }
+    },
+    "69b781694c11227e3b0bc954": {
+      "price": 3650,
+      "price_percentile": 0.3553,
+      "amenities": {
+        "in_unit_laundry": false,
+        "elevator": true,
+        "doorman": false,
+        "dishwasher": true,
+        "balcony": true,
+        "pets_allowed": true,
+        "air_conditioning": false,
+        "gym": false,
+        "roof_deck": false,
+        "parking": false
+      },
+      "probabilities": {
+        "in_unit_laundry": 0.1366,
+        "elevator": 0.4508,
+        "doorman": 0.2221,
+        "dishwasher": 0.4366,
+        "balcony": 0.0939,
+        "pets_allowed": 0.5297,
+        "air_conditioning": 0.3766,
+        "gym": 0.165,
+        "roof_deck": 0.1366,
+        "parking": 0.0426
+      }
+    },
+    "e081aae68b0a436359f78dbf": {
+      "price": 3670,
+      "price_percentile": 0.3684,
+      "amenities": {
+        "in_unit_laundry": false,
+        "elevator": false,
+        "doorman": false,
+        "dishwasher": true,
+        "balcony": false,
+        "pets_allowed": true,
+        "air_conditioning": false,
+        "gym": true,
+        "roof_deck": false,
+        "parking": false
+      },
+      "probabilities": {
+        "in_unit_laundry": 0.1405,
+        "elevator": 0.4553,
+        "doorman": 0.2274,
+        "dishwasher": 0.4405,
+        "balcony": 0.0963,
+        "pets_allowed": 0.5316,
+        "air_conditioning": 0.3805,
+        "gym": 0.17,
+        "roof_deck": 0.1405,
+        "parking": 0.0442
+      }
+    },
+    "a7f08e6b31c6974a27a9bf02": {
+      "price": 3695,
+      "price_percentile": 0.3816,
+      "amenities": {
+        "in_unit_laundry": false,
+        "elevator": false,
+        "doorman": false,
+        "dishwasher": true,
+        "balcony": true,
+        "pets_allowed": true,
+        "air_conditioning": false,
+        "gym": true,
+        "roof_deck": true,
+        "parking": false
+      },
+      "probabilities": {
+        "in_unit_laundry": 0.1445,
+        "elevator": 0.4597,
+        "doorman": 0.2326,
+        "dishwasher": 0.4445,
+        "balcony": 0.0987,
+        "pets_allowed": 0.5334,
+        "air_conditioning": 0.3845,
+        "gym": 0.175,
+        "roof_deck": 0.1445,
+        "parking": 0.0458
+      }
+    },
+    "2a73ea43905c185cdbd72d95": {
+      "price": 3700,
+      "price_percentile": 0.3947,
+      "amenities": {
+        "in_unit_laundry": true,
+        "elevator": false,
+        "doorman": true,
+        "dishwasher": true,
+        "balcony": false,
+        "pets_allowed": false,
+        "air_conditioning": true,
+        "gym": false,
+        "roof_deck": true,
+        "parking": false
+      },
+      "probabilities": {
+        "in_unit_laundry": 0.1484,
+        "elevator": 0.4642,
+        "doorman": 0.2379,
+        "dishwasher": 0.4484,
+        "balcony": 0.1011,
+        "pets_allowed": 0.5353,
+        "air_conditioning": 0.3884,
+        "gym": 0.18,
+        "roof_deck": 0.1484,
+        "parking": 0.0474
+      }
+    },
+    "ca1cf9301f751ae1fdc6fadb": {
+      "price": 3750,
+      "price_percentile": 0.4079,
+      "amenities": {
+        "in_unit_laundry": false,
+        "elevator": true,
+        "doorman": true,
+        "dishwasher": true,
+        "balcony": false,
+        "pets_allowed": false,
+        "air_conditioning": true,
+        "gym": true,
+        "roof_deck": false,
+        "parking": false
+      },
+      "probabilities": {
+        "in_unit_laundry": 0.1524,
+        "elevator": 0.4687,
+        "doorman": 0.2432,
+        "dishwasher": 0.4524,
+        "balcony": 0.1034,
+        "pets_allowed": 0.5371,
+        "air_conditioning": 0.3924,
+        "gym": 0.185,
+        "roof_deck": 0.1524,
+        "parking": 0.0489
+      }
+    },
+    "40c5a699dbd66c401aa3b402": {
+      "price": 3775,
+      "price_percentile": 0.4211,
+      "amenities": {
+        "in_unit_laundry": false,
+        "elevator": false,
+        "doorman": false,
+        "dishwasher": false,
+        "balcony": true,
+        "pets_allowed": false,
+        "air_conditioning": false,
+        "gym": false,
+        "roof_deck": false,
+        "parking": false
+      },
+      "probabilities": {
+        "in_unit_laundry": 0.1563,
+        "elevator": 0.4732,
+        "doorman": 0.2484,
+        "dishwasher": 0.4563,
+        "balcony": 0.1058,
+        "pets_allowed": 0.5389,
+        "air_conditioning": 0.3963,
+        "gym": 0.19,
+        "roof_deck": 0.1563,
+        "parking": 0.0505
+      }
+    },
+    "ed1f1590ac68b13f503173d7": {
+      "price": 3795,
+      "price_percentile": 0.4474,
+      "amenities": {
+        "in_unit_laundry": false,
+        "elevator": false,
+        "doorman": false,
+        "dishwasher": true,
+        "balcony": false,
+        "pets_allowed": true,
+        "air_conditioning": true,
+        "gym": false,
+        "roof_deck": false,
+        "parking": false
+      },
+      "probabilities": {
+        "in_unit_laundry": 0.1642,
+        "elevator": 0.4821,
+        "doorman": 0.2589,
+        "dishwasher": 0.4642,
+        "balcony": 0.1105,
+        "pets_allowed": 0.5426,
+        "air_conditioning": 0.4042,
+        "gym": 0.2,
+        "roof_deck": 0.1642,
+        "parking": 0.0537
+      }
+    },
+    "1d33853d2295dcb89d1d12b9": {
+      "price": 3795,
+      "price_percentile": 0.4474,
+      "amenities": {
+        "in_unit_laundry": false,
+        "elevator": false,
+        "doorman": false,
+        "dishwasher": true,
+        "balcony": false,
+        "pets_allowed": true,
+        "air_conditioning": true,
+        "gym": false,
+        "roof_deck": false,
+        "parking": false
+      },
+      "probabilities": {
+        "in_unit_laundry": 0.1642,
+        "elevator": 0.4821,
+        "doorman": 0.2589,
+        "dishwasher": 0.4642,
+        "balcony": 0.1105,
+        "pets_allowed": 0.5426,
+        "air_conditioning": 0.4042,
+        "gym": 0.2,
+        "roof_deck": 0.1642,
+        "parking": 0.0537
+      }
+    },
+    "0439c10cbde42f1bc48b5ee1": {
+      "price": 3795,
+      "price_percentile": 0.4474,
+      "amenities": {
+        "in_unit_laundry": false,
+        "elevator": true,
+        "doorman": false,
+        "dishwasher": false,
+        "balcony": false,
+        "pets_allowed": false,
+        "air_conditioning": true,
+        "gym": false,
+        "roof_deck": false,
+        "parking": false
+      },
+      "probabilities": {
+        "in_unit_laundry": 0.1642,
+        "elevator": 0.4821,
+        "doorman": 0.2589,
+        "dishwasher": 0.4642,
+        "balcony": 0.1105,
+        "pets_allowed": 0.5426,
+        "air_conditioning": 0.4042,
+        "gym": 0.2,
+        "roof_deck": 0.1642,
+        "parking": 0.0537
+      }
+    },
+    "5bad73337c11b1385c1d4211": {
+      "price": 3800,
+      "price_percentile": 0.4737,
+      "amenities": {
+        "in_unit_laundry": false,
+        "elevator": true,
+        "doorman": false,
+        "dishwasher": false,
+        "balcony": false,
+        "pets_allowed": false,
+        "air_conditioning": false,
+        "gym": false,
+        "roof_deck": true,
+        "parking": true
+      },
+      "probabilities": {
+        "in_unit_laundry": 0.1721,
+        "elevator": 0.4911,
+        "doorman": 0.2695,
+        "dishwasher": 0.4721,
+        "balcony": 0.1153,
+        "pets_allowed": 0.5463,
+        "air_conditioning": 0.4121,
+        "gym": 0.21,
+        "roof_deck": 0.1721,
+        "parking": 0.0568
+      }
+    },
+    "308207130515a65b90c08998": {
+      "price": 3895,
+      "price_percentile": 0.4868,
+      "amenities": {
+        "in_unit_laundry": false,
+        "elevator": false,
+        "doorman": false,
+        "dishwasher": false,
+        "balcony": false,
+        "pets_allowed": false,
+        "air_conditioning": false,
+        "gym": false,
+        "roof_deck": false,
+        "parking": false
+      },
+      "probabilities": {
+        "in_unit_laundry": 0.1761,
+        "elevator": 0.4955,
+        "doorman": 0.2747,
+        "dishwasher": 0.4761,
+        "balcony": 0.1176,
+        "pets_allowed": 0.5482,
+        "air_conditioning": 0.4161,
+        "gym": 0.215,
+        "roof_deck": 0.1761,
+        "parking": 0.0584
+      }
+    },
+    "f9ea10bc99e0fa56d96dbd90": {
+      "price": 3950,
+      "price_percentile": 0.5,
+      "amenities": {
+        "in_unit_laundry": false,
+        "elevator": false,
+        "doorman": false,
+        "dishwasher": true,
+        "balcony": false,
+        "pets_allowed": false,
+        "air_conditioning": false,
+        "gym": false,
+        "roof_deck": false,
+        "parking": false
+      },
+      "probabilities": {
+        "in_unit_laundry": 0.18,
+        "elevator": 0.5,
+        "doorman": 0.28,
+        "dishwasher": 0.48,
+        "balcony": 0.12,
+        "pets_allowed": 0.55,
+        "air_conditioning": 0.42,
+        "gym": 0.22,
+        "roof_deck": 0.18,
+        "parking": 0.06
+      }
+    },
+    "615255f772869aa802598a58": {
+      "price": 3995,
+      "price_percentile": 0.5132,
+      "amenities": {
+        "in_unit_laundry": true,
+        "elevator": false,
+        "doorman": false,
+        "dishwasher": false,
+        "balcony": false,
+        "pets_allowed": true,
+        "air_conditioning": true,
+        "gym": false,
+        "roof_deck": false,
+        "parking": false
+      },
+      "probabilities": {
+        "in_unit_laundry": 0.1839,
+        "elevator": 0.5045,
+        "doorman": 0.2853,
+        "dishwasher": 0.4839,
+        "balcony": 0.1224,
+        "pets_allowed": 0.5518,
+        "air_conditioning": 0.4239,
+        "gym": 0.225,
+        "roof_deck": 0.1839,
+        "parking": 0.0616
+      }
+    },
+    "a68682d64acb07c389d985d5": {
+      "price": 4090,
+      "price_percentile": 0.5263,
+      "amenities": {
+        "in_unit_laundry": false,
+        "elevator": true,
+        "doorman": false,
+        "dishwasher": true,
+        "balcony": false,
+        "pets_allowed": false,
+        "air_conditioning": false,
+        "gym": false,
+        "roof_deck": false,
+        "parking": true
+      },
+      "probabilities": {
+        "in_unit_laundry": 0.1879,
+        "elevator": 0.5089,
+        "doorman": 0.2905,
+        "dishwasher": 0.4879,
+        "balcony": 0.1247,
+        "pets_allowed": 0.5537,
+        "air_conditioning": 0.4279,
+        "gym": 0.23,
+        "roof_deck": 0.1879,
+        "parking": 0.0632
+      }
+    },
+    "bc5c2fbb85c6322500f8422f": {
+      "price": 4140,
+      "price_percentile": 0.5461,
+      "amenities": {
+        "in_unit_laundry": true,
+        "elevator": true,
+        "doorman": false,
+        "dishwasher": false,
+        "balcony": false,
+        "pets_allowed": true,
+        "air_conditioning": false,
+        "gym": false,
+        "roof_deck": false,
+        "parking": false
+      },
+      "probabilities": {
+        "in_unit_laundry": 0.1938,
+        "elevator": 0.5157,
+        "doorman": 0.2984,
+        "dishwasher": 0.4938,
+        "balcony": 0.1283,
+        "pets_allowed": 0.5564,
+        "air_conditioning": 0.4338,
+        "gym": 0.2375,
+        "roof_deck": 0.1938,
+        "parking": 0.0655
+      }
+    },
+    "0d5d367c241f84b203107a0a": {
+      "price": 4140,
+      "price_percentile": 0.5461,
+      "amenities": {
+        "in_unit_laundry": false,
+        "elevator": true,
+        "doorman": true,
+        "dishwasher": true,
+        "balcony": false,
+        "pets_allowed": false,
+        "air_conditioning": true,
+        "gym": true,
+        "roof_deck": false,
+        "parking": false
+      },
+      "probabilities": {
+        "in_unit_laundry": 0.1938,
+        "elevator": 0.5157,
+        "doorman": 0.2984,
+        "dishwasher": 0.4938,
+        "balcony": 0.1283,
+        "pets_allowed": 0.5564,
+        "air_conditioning": 0.4338,
+        "gym": 0.2375,
+        "roof_deck": 0.1938,
+        "parking": 0.0655
+      }
+    },
+    "31067078ae309ee565abaa7d": {
+      "price": 4200,
+      "price_percentile": 0.5724,
+      "amenities": {
+        "in_unit_laundry": false,
+        "elevator": false,
+        "doorman": false,
+        "dishwasher": true,
+        "balcony": true,
+        "pets_allowed": true,
+        "air_conditioning": false,
+        "gym": true,
+        "roof_deck": false,
+        "parking": false
+      },
+      "probabilities": {
+        "in_unit_laundry": 0.2017,
+        "elevator": 0.5246,
+        "doorman": 0.3089,
+        "dishwasher": 0.5017,
+        "balcony": 0.133,
+        "pets_allowed": 0.5601,
+        "air_conditioning": 0.4417,
+        "gym": 0.2475,
+        "roof_deck": 0.2017,
+        "parking": 0.0687
+      }
+    },
+    "a8f897e4ad8e10fb34258341": {
+      "price": 4200,
+      "price_percentile": 0.5724,
+      "amenities": {
+        "in_unit_laundry": false,
+        "elevator": true,
+        "doorman": true,
+        "dishwasher": true,
+        "balcony": false,
+        "pets_allowed": false,
+        "air_conditioning": false,
+        "gym": false,
+        "roof_deck": false,
+        "parking": false
+      },
+      "probabilities": {
+        "in_unit_laundry": 0.2017,
+        "elevator": 0.5246,
+        "doorman": 0.3089,
+        "dishwasher": 0.5017,
+        "balcony": 0.133,
+        "pets_allowed": 0.5601,
+        "air_conditioning": 0.4417,
+        "gym": 0.2475,
+        "roof_deck": 0.2017,
+        "parking": 0.0687
+      }
+    },
+    "923e4a77f2b8b5b2b35965de": {
+      "price": 4350,
+      "price_percentile": 0.5987,
+      "amenities": {
+        "in_unit_laundry": false,
+        "elevator": false,
+        "doorman": true,
+        "dishwasher": true,
+        "balcony": false,
+        "pets_allowed": true,
+        "air_conditioning": false,
+        "gym": false,
+        "roof_deck": false,
+        "parking": false
+      },
+      "probabilities": {
+        "in_unit_laundry": 0.2096,
+        "elevator": 0.5336,
+        "doorman": 0.3195,
+        "dishwasher": 0.5096,
+        "balcony": 0.1378,
+        "pets_allowed": 0.5638,
+        "air_conditioning": 0.4496,
+        "gym": 0.2575,
+        "roof_deck": 0.2096,
+        "parking": 0.0718
+      }
+    },
+    "efd969a9210caefa2557f0c2": {
+      "price": 4350,
+      "price_percentile": 0.5987,
+      "amenities": {
+        "in_unit_laundry": true,
+        "elevator": false,
+        "doorman": false,
+        "dishwasher": false,
+        "balcony": false,
+        "pets_allowed": true,
+        "air_conditioning": false,
+        "gym": false,
+        "roof_deck": false,
+        "parking": false
+      },
+      "probabilities": {
+        "in_unit_laundry": 0.2096,
+        "elevator": 0.5336,
+        "doorman": 0.3195,
+        "dishwasher": 0.5096,
+        "balcony": 0.1378,
+        "pets_allowed": 0.5638,
+        "air_conditioning": 0.4496,
+        "gym": 0.2575,
+        "roof_deck": 0.2096,
+        "parking": 0.0718
+      }
+    },
+    "9b26659f7a03ced19b9599f3": {
+      "price": 4400,
+      "price_percentile": 0.6184,
+      "amenities": {
+        "in_unit_laundry": true,
+        "elevator": true,
+        "doorman": true,
+        "dishwasher": false,
+        "balcony": false,
+        "pets_allowed": true,
+        "air_conditioning": false,
+        "gym": true,
+        "roof_deck": false,
+        "parking": false
+      },
+      "probabilities": {
+        "in_unit_laundry": 0.2155,
+        "elevator": 0.5403,
+        "doorman": 0.3274,
+        "dishwasher": 0.5155,
+        "balcony": 0.1413,
+        "pets_allowed": 0.5666,
+        "air_conditioning": 0.4555,
+        "gym": 0.265,
+        "roof_deck": 0.2155,
+        "parking": 0.0742
+      }
+    },
+    "3b2ffde3262c994244f1e21e": {
+      "price": 4495,
+      "price_percentile": 0.6382,
+      "amenities": {
+        "in_unit_laundry": false,
+        "elevator": false,
+        "doorman": true,
+        "dishwasher": false,
+        "balcony": false,
+        "pets_allowed": true,
+        "air_conditioning": false,
+        "gym": false,
+        "roof_deck": false,
+        "parking": false
+      },
+      "probabilities": {
+        "in_unit_laundry": 0.2214,
+        "elevator": 0.547,
+        "doorman": 0.3353,
+        "dishwasher": 0.5214,
+        "balcony": 0.1449,
+        "pets_allowed": 0.5693,
+        "air_conditioning": 0.4614,
+        "gym": 0.2725,
+        "roof_deck": 0.2214,
+        "parking": 0.0766
+      }
+    },
+    "d5295ac894e13be499caa9a9": {
+      "price": 4495,
+      "price_percentile": 0.6382,
+      "amenities": {
+        "in_unit_laundry": false,
+        "elevator": false,
+        "doorman": true,
+        "dishwasher": true,
+        "balcony": false,
+        "pets_allowed": true,
+        "air_conditioning": false,
+        "gym": false,
+        "roof_deck": true,
+        "parking": false
+      },
+      "probabilities": {
+        "in_unit_laundry": 0.2214,
+        "elevator": 0.547,
+        "doorman": 0.3353,
+        "dishwasher": 0.5214,
+        "balcony": 0.1449,
+        "pets_allowed": 0.5693,
+        "air_conditioning": 0.4614,
+        "gym": 0.2725,
+        "roof_deck": 0.2214,
+        "parking": 0.0766
+      }
+    },
+    "9a0f3ea83d256d6ea5e75500": {
+      "price": 4500,
+      "price_percentile": 0.6579,
+      "amenities": {
+        "in_unit_laundry": false,
+        "elevator": true,
+        "doorman": false,
+        "dishwasher": false,
+        "balcony": false,
+        "pets_allowed": true,
+        "air_conditioning": true,
+        "gym": false,
+        "roof_deck": true,
+        "parking": false
+      },
+      "probabilities": {
+        "in_unit_laundry": 0.2274,
+        "elevator": 0.5537,
+        "doorman": 0.3432,
+        "dishwasher": 0.5274,
+        "balcony": 0.1484,
+        "pets_allowed": 0.5721,
+        "air_conditioning": 0.4674,
+        "gym": 0.28,
+        "roof_deck": 0.2274,
+        "parking": 0.0789
+      }
+    },
+    "7819488c3a2975234fbc5c0f": {
+      "price": 4600,
+      "price_percentile": 0.6711,
+      "amenities": {
+        "in_unit_laundry": false,
+        "elevator": true,
+        "doorman": false,
+        "dishwasher": false,
+        "balcony": false,
+        "pets_allowed": false,
+        "air_conditioning": false,
+        "gym": false,
+        "roof_deck": false,
+        "parking": true
+      },
+      "probabilities": {
+        "in_unit_laundry": 0.2313,
+        "elevator": 0.5582,
+        "doorman": 0.3484,
+        "dishwasher": 0.5313,
+        "balcony": 0.1508,
+        "pets_allowed": 0.5739,
+        "air_conditioning": 0.4713,
+        "gym": 0.285,
+        "roof_deck": 0.2313,
+        "parking": 0.0805
+      }
+    },
+    "8385c78910586a7b0a9f91ae": {
+      "price": 4950,
+      "price_percentile": 0.6842,
+      "amenities": {
+        "in_unit_laundry": false,
+        "elevator": true,
+        "doorman": true,
+        "dishwasher": false,
+        "balcony": false,
+        "pets_allowed": true,
+        "air_conditioning": true,
+        "gym": false,
+        "roof_deck": true,
+        "parking": false
+      },
+      "probabilities": {
+        "in_unit_laundry": 0.2353,
+        "elevator": 0.5626,
+        "doorman": 0.3537,
+        "dishwasher": 0.5353,
+        "balcony": 0.1532,
+        "pets_allowed": 0.5758,
+        "air_conditioning": 0.4753,
+        "gym": 0.29,
+        "roof_deck": 0.2353,
+        "parking": 0.0821
+      }
+    },
+    "eddcc39017cf324821fb17c6": {
+      "price": 5000,
+      "price_percentile": 0.7039,
+      "amenities": {
+        "in_unit_laundry": false,
+        "elevator": true,
+        "doorman": false,
+        "dishwasher": true,
+        "balcony": false,
+        "pets_allowed": true,
+        "air_conditioning": false,
+        "gym": false,
+        "roof_deck": false,
+        "parking": false
+      },
+      "probabilities": {
+        "in_unit_laundry": 0.2412,
+        "elevator": 0.5693,
+        "doorman": 0.3616,
+        "dishwasher": 0.5412,
+        "balcony": 0.1567,
+        "pets_allowed": 0.5786,
+        "air_conditioning": 0.4812,
+        "gym": 0.2975,
+        "roof_deck": 0.2412,
+        "parking": 0.0845
+      }
+    },
+    "57b6670b8c4e9d6ef5c87fcb": {
+      "price": 5000,
+      "price_percentile": 0.7039,
+      "amenities": {
+        "in_unit_laundry": false,
+        "elevator": true,
+        "doorman": false,
+        "dishwasher": true,
+        "balcony": false,
+        "pets_allowed": false,
+        "air_conditioning": true,
+        "gym": true,
+        "roof_deck": true,
+        "parking": false
+      },
+      "probabilities": {
+        "in_unit_laundry": 0.2412,
+        "elevator": 0.5693,
+        "doorman": 0.3616,
+        "dishwasher": 0.5412,
+        "balcony": 0.1567,
+        "pets_allowed": 0.5786,
+        "air_conditioning": 0.4812,
+        "gym": 0.2975,
+        "roof_deck": 0.2412,
+        "parking": 0.0845
+      }
+    },
+    "2be551d75d480eb0409ab8d0": {
+      "price": 5200,
+      "price_percentile": 0.7237,
+      "amenities": {
+        "in_unit_laundry": false,
+        "elevator": true,
+        "doorman": true,
+        "dishwasher": true,
+        "balcony": false,
+        "pets_allowed": false,
+        "air_conditioning": true,
+        "gym": false,
+        "roof_deck": false,
+        "parking": false
+      },
+      "probabilities": {
+        "in_unit_laundry": 0.2471,
+        "elevator": 0.5761,
+        "doorman": 0.3695,
+        "dishwasher": 0.5471,
+        "balcony": 0.1603,
+        "pets_allowed": 0.5813,
+        "air_conditioning": 0.4871,
+        "gym": 0.305,
+        "roof_deck": 0.2471,
+        "parking": 0.0868
+      }
+    },
+    "092dbda4871e223b0a4fa290": {
+      "price": 5400,
+      "price_percentile": 0.7368,
+      "amenities": {
+        "in_unit_laundry": false,
+        "elevator": true,
+        "doorman": false,
+        "dishwasher": true,
+        "balcony": false,
+        "pets_allowed": true,
+        "air_conditioning": false,
+        "gym": false,
+        "roof_deck": false,
+        "parking": false
+      },
+      "probabilities": {
+        "in_unit_laundry": 0.2511,
+        "elevator": 0.5805,
+        "doorman": 0.3747,
+        "dishwasher": 0.5511,
+        "balcony": 0.1626,
+        "pets_allowed": 0.5832,
+        "air_conditioning": 0.4911,
+        "gym": 0.31,
+        "roof_deck": 0.2511,
+        "parking": 0.0884
+      }
+    },
+    "3e3386eb19b4e60b47e8b3f8": {
+      "price": 5420,
+      "price_percentile": 0.75,
+      "amenities": {
+        "in_unit_laundry": false,
+        "elevator": true,
+        "doorman": false,
+        "dishwasher": false,
+        "balcony": false,
+        "pets_allowed": true,
+        "air_conditioning": true,
+        "gym": false,
+        "roof_deck": false,
+        "parking": false
+      },
+      "probabilities": {
+        "in_unit_laundry": 0.255,
+        "elevator": 0.585,
+        "doorman": 0.38,
+        "dishwasher": 0.555,
+        "balcony": 0.165,
+        "pets_allowed": 0.585,
+        "air_conditioning": 0.495,
+        "gym": 0.315,
+        "roof_deck": 0.255,
+        "parking": 0.09
+      }
+    },
+    "a4a01bba3da5b5503ad77ff2": {
+      "price": 5450,
+      "price_percentile": 0.7632,
+      "amenities": {
+        "in_unit_laundry": false,
+        "elevator": true,
+        "doorman": false,
+        "dishwasher": false,
+        "balcony": false,
+        "pets_allowed": false,
+        "air_conditioning": false,
+        "gym": true,
+        "roof_deck": false,
+        "parking": false
+      },
+      "probabilities": {
+        "in_unit_laundry": 0.2589,
+        "elevator": 0.5895,
+        "doorman": 0.3853,
+        "dishwasher": 0.5589,
+        "balcony": 0.1674,
+        "pets_allowed": 0.5868,
+        "air_conditioning": 0.4989,
+        "gym": 0.32,
+        "roof_deck": 0.2589,
+        "parking": 0.0916
+      }
+    },
+    "a92a86f63d96a5526733bb25": {
+      "price": 5500,
+      "price_percentile": 0.7829,
+      "amenities": {
+        "in_unit_laundry": false,
+        "elevator": true,
+        "doorman": false,
+        "dishwasher": true,
+        "balcony": false,
+        "pets_allowed": false,
+        "air_conditioning": false,
+        "gym": false,
+        "roof_deck": true,
+        "parking": true
+      },
+      "probabilities": {
+        "in_unit_laundry": 0.2649,
+        "elevator": 0.5962,
+        "doorman": 0.3932,
+        "dishwasher": 0.5649,
+        "balcony": 0.1709,
+        "pets_allowed": 0.5896,
+        "air_conditioning": 0.5049,
+        "gym": 0.3275,
+        "roof_deck": 0.2649,
+        "parking": 0.0939
+      }
+    },
+    "3d8f745396f3c9f7644ae03e": {
+      "price": 5500,
+      "price_percentile": 0.7829,
+      "amenities": {
+        "in_unit_laundry": false,
+        "elevator": false,
+        "doorman": false,
+        "dishwasher": true,
+        "balcony": false,
+        "pets_allowed": true,
+        "air_conditioning": true,
+        "gym": false,
+        "roof_deck": false,
+        "parking": false
+      },
+      "probabilities": {
+        "in_unit_laundry": 0.2649,
+        "elevator": 0.5962,
+        "doorman": 0.3932,
+        "dishwasher": 0.5649,
+        "balcony": 0.1709,
+        "pets_allowed": 0.5896,
+        "air_conditioning": 0.5049,
+        "gym": 0.3275,
+        "roof_deck": 0.2649,
+        "parking": 0.0939
+      }
+    },
+    "9239195b92e34cee9d945046": {
+      "price": 5800,
+      "price_percentile": 0.8026,
+      "amenities": {
+        "in_unit_laundry": false,
+        "elevator": true,
+        "doorman": false,
+        "dishwasher": true,
+        "balcony": false,
+        "pets_allowed": true,
+        "air_conditioning": true,
+        "gym": false,
+        "roof_deck": true,
+        "parking": false
+      },
+      "probabilities": {
+        "in_unit_laundry": 0.2708,
+        "elevator": 0.6029,
+        "doorman": 0.4011,
+        "dishwasher": 0.5708,
+        "balcony": 0.1745,
+        "pets_allowed": 0.5924,
+        "air_conditioning": 0.5108,
+        "gym": 0.335,
+        "roof_deck": 0.2708,
+        "parking": 0.0963
+      }
+    },
+    "1a3b43ec29bcdcd7f02bbb9f": {
+      "price": 5890,
+      "price_percentile": 0.8158,
+      "amenities": {
+        "in_unit_laundry": false,
+        "elevator": false,
+        "doorman": true,
+        "dishwasher": true,
+        "balcony": true,
+        "pets_allowed": true,
+        "air_conditioning": false,
+        "gym": false,
+        "roof_deck": false,
+        "parking": false
+      },
+      "probabilities": {
+        "in_unit_laundry": 0.2747,
+        "elevator": 0.6074,
+        "doorman": 0.4063,
+        "dishwasher": 0.5747,
+        "balcony": 0.1768,
+        "pets_allowed": 0.5942,
+        "air_conditioning": 0.5147,
+        "gym": 0.34,
+        "roof_deck": 0.2747,
+        "parking": 0.0979
+      }
+    },
+    "9a8c0fc59ba483c0c8d8fba9": {
+      "price": 6000,
+      "price_percentile": 0.8355,
+      "amenities": {
+        "in_unit_laundry": false,
+        "elevator": false,
+        "doorman": true,
+        "dishwasher": true,
+        "balcony": true,
+        "pets_allowed": true,
+        "air_conditioning": true,
+        "gym": false,
+        "roof_deck": false,
+        "parking": false
+      },
+      "probabilities": {
+        "in_unit_laundry": 0.2807,
+        "elevator": 0.6141,
+        "doorman": 0.4142,
+        "dishwasher": 0.5807,
+        "balcony": 0.1804,
+        "pets_allowed": 0.597,
+        "air_conditioning": 0.5207,
+        "gym": 0.3475,
+        "roof_deck": 0.2807,
+        "parking": 0.1003
+      }
+    },
+    "ef0c1b397d731f7e7d1e2953": {
+      "price": 6000,
+      "price_percentile": 0.8355,
+      "amenities": {
+        "in_unit_laundry": false,
+        "elevator": true,
+        "doorman": false,
+        "dishwasher": false,
+        "balcony": false,
+        "pets_allowed": true,
+        "air_conditioning": false,
+        "gym": false,
+        "roof_deck": false,
+        "parking": false
+      },
+      "probabilities": {
+        "in_unit_laundry": 0.2807,
+        "elevator": 0.6141,
+        "doorman": 0.4142,
+        "dishwasher": 0.5807,
+        "balcony": 0.1804,
+        "pets_allowed": 0.597,
+        "air_conditioning": 0.5207,
+        "gym": 0.3475,
+        "roof_deck": 0.2807,
+        "parking": 0.1003
+      }
+    },
+    "d9db5c20e15fa26e8ff6859e": {
+      "price": 6250,
+      "price_percentile": 0.8553,
+      "amenities": {
+        "in_unit_laundry": false,
+        "elevator": true,
+        "doorman": false,
+        "dishwasher": true,
+        "balcony": false,
+        "pets_allowed": true,
+        "air_conditioning": true,
+        "gym": true,
+        "roof_deck": false,
+        "parking": true
+      },
+      "probabilities": {
+        "in_unit_laundry": 0.2866,
+        "elevator": 0.6208,
+        "doorman": 0.4221,
+        "dishwasher": 0.5866,
+        "balcony": 0.1839,
+        "pets_allowed": 0.5997,
+        "air_conditioning": 0.5266,
+        "gym": 0.355,
+        "roof_deck": 0.2866,
+        "parking": 0.1026
+      }
+    },
+    "d66bf5507b8c8d5f85ed0f94": {
+      "price": 6295,
+      "price_percentile": 0.8684,
+      "amenities": {
+        "in_unit_laundry": false,
+        "elevator": false,
+        "doorman": true,
+        "dishwasher": true,
+        "balcony": false,
+        "pets_allowed": true,
+        "air_conditioning": false,
+        "gym": false,
+        "roof_deck": false,
+        "parking": false
+      },
+      "probabilities": {
+        "in_unit_laundry": 0.2905,
+        "elevator": 0.6253,
+        "doorman": 0.4274,
+        "dishwasher": 0.5905,
+        "balcony": 0.1863,
+        "pets_allowed": 0.6016,
+        "air_conditioning": 0.5305,
+        "gym": 0.36,
+        "roof_deck": 0.2905,
+        "parking": 0.1042
+      }
+    },
+    "897f805bd9589b537e5be374": {
+      "price": 6495,
+      "price_percentile": 0.8816,
+      "amenities": {
+        "in_unit_laundry": false,
+        "elevator": false,
+        "doorman": false,
+        "dishwasher": true,
+        "balcony": false,
+        "pets_allowed": true,
+        "air_conditioning": true,
+        "gym": false,
+        "roof_deck": true,
+        "parking": false
+      },
+      "probabilities": {
+        "in_unit_laundry": 0.2945,
+        "elevator": 0.6297,
+        "doorman": 0.4326,
+        "dishwasher": 0.5945,
+        "balcony": 0.1887,
+        "pets_allowed": 0.6034,
+        "air_conditioning": 0.5345,
+        "gym": 0.365,
+        "roof_deck": 0.2945,
+        "parking": 0.1058
+      }
+    },
+    "fc194440c472c97fb7c361cb": {
+      "price": 6500,
+      "price_percentile": 0.8947,
+      "amenities": {
+        "in_unit_laundry": false,
+        "elevator": true,
+        "doorman": true,
+        "dishwasher": false,
+        "balcony": true,
+        "pets_allowed": true,
+        "air_conditioning": false,
+        "gym": false,
+        "roof_deck": false,
+        "parking": true
+      },
+      "probabilities": {
+        "in_unit_laundry": 0.2984,
+        "elevator": 0.6342,
+        "doorman": 0.4379,
+        "dishwasher": 0.5984,
+        "balcony": 0.1911,
+        "pets_allowed": 0.6053,
+        "air_conditioning": 0.5384,
+        "gym": 0.37,
+        "roof_deck": 0.2984,
+        "parking": 0.1074
+      }
+    },
+    "77d39945ea44de7ad8cbae92": {
+      "price": 7495,
+      "price_percentile": 0.9145,
+      "amenities": {
+        "in_unit_laundry": true,
+        "elevator": true,
+        "doorman": false,
+        "dishwasher": false,
+        "balcony": false,
+        "pets_allowed": true,
+        "air_conditioning": false,
+        "gym": false,
+        "roof_deck": true,
+        "parking": false
+      },
+      "probabilities": {
+        "in_unit_laundry": 0.3043,
+        "elevator": 0.6409,
+        "doorman": 0.4458,
+        "dishwasher": 0.6043,
+        "balcony": 0.1946,
+        "pets_allowed": 0.608,
+        "air_conditioning": 0.5443,
+        "gym": 0.3775,
+        "roof_deck": 0.3043,
+        "parking": 0.1097
+      }
+    },
+    "cc2f0cbe65c50fa32d909eb6": {
+      "price": 7495,
+      "price_percentile": 0.9145,
+      "amenities": {
+        "in_unit_laundry": false,
+        "elevator": true,
+        "doorman": false,
+        "dishwasher": true,
+        "balcony": false,
+        "pets_allowed": false,
+        "air_conditioning": false,
+        "gym": false,
+        "roof_deck": false,
+        "parking": false
+      },
+      "probabilities": {
+        "in_unit_laundry": 0.3043,
+        "elevator": 0.6409,
+        "doorman": 0.4458,
+        "dishwasher": 0.6043,
+        "balcony": 0.1946,
+        "pets_allowed": 0.608,
+        "air_conditioning": 0.5443,
+        "gym": 0.3775,
+        "roof_deck": 0.3043,
+        "parking": 0.1097
+      }
+    },
+    "545fcb25a18ec1bc4631a105": {
+      "price": 7800,
+      "price_percentile": 0.9342,
+      "amenities": {
+        "in_unit_laundry": false,
+        "elevator": false,
+        "doorman": false,
+        "dishwasher": true,
+        "balcony": false,
+        "pets_allowed": true,
+        "air_conditioning": true,
+        "gym": false,
+        "roof_deck": true,
+        "parking": false
+      },
+      "probabilities": {
+        "in_unit_laundry": 0.3103,
+        "elevator": 0.6476,
+        "doorman": 0.4537,
+        "dishwasher": 0.6103,
+        "balcony": 0.1982,
+        "pets_allowed": 0.6108,
+        "air_conditioning": 0.5503,
+        "gym": 0.385,
+        "roof_deck": 0.3103,
+        "parking": 0.1121
+      }
+    },
+    "26f5175ae590eb7699ea269f": {
+      "price": 7850,
+      "price_percentile": 0.9474,
+      "amenities": {
+        "in_unit_laundry": true,
+        "elevator": true,
+        "doorman": false,
+        "dishwasher": true,
+        "balcony": true,
+        "pets_allowed": true,
+        "air_conditioning": true,
+        "gym": true,
+        "roof_deck": false,
+        "parking": false
+      },
+      "probabilities": {
+        "in_unit_laundry": 0.3142,
+        "elevator": 0.6521,
+        "doorman": 0.4589,
+        "dishwasher": 0.6142,
+        "balcony": 0.2005,
+        "pets_allowed": 0.6126,
+        "air_conditioning": 0.5542,
+        "gym": 0.39,
+        "roof_deck": 0.3142,
+        "parking": 0.1137
+      }
+    },
+    "667460fb494b9955b87c2541": {
+      "price": 8000,
+      "price_percentile": 0.9605,
+      "amenities": {
+        "in_unit_laundry": false,
+        "elevator": false,
+        "doorman": false,
+        "dishwasher": true,
+        "balcony": true,
+        "pets_allowed": true,
+        "air_conditioning": false,
+        "gym": false,
+        "roof_deck": false,
+        "parking": false
+      },
+      "probabilities": {
+        "in_unit_laundry": 0.3182,
+        "elevator": 0.6566,
+        "doorman": 0.4642,
+        "dishwasher": 0.6182,
+        "balcony": 0.2029,
+        "pets_allowed": 0.6145,
+        "air_conditioning": 0.5582,
+        "gym": 0.395,
+        "roof_deck": 0.3182,
+        "parking": 0.1153
+      }
+    },
+    "e72eb7b362e363dd1defc78f": {
+      "price": 11195,
+      "price_percentile": 0.9737,
+      "amenities": {
+        "in_unit_laundry": false,
+        "elevator": true,
+        "doorman": true,
+        "dishwasher": true,
+        "balcony": false,
+        "pets_allowed": true,
+        "air_conditioning": false,
+        "gym": true,
+        "roof_deck": false,
+        "parking": false
+      },
+      "probabilities": {
+        "in_unit_laundry": 0.3221,
+        "elevator": 0.6611,
+        "doorman": 0.4695,
+        "dishwasher": 0.6221,
+        "balcony": 0.2053,
+        "pets_allowed": 0.6163,
+        "air_conditioning": 0.5621,
+        "gym": 0.4,
+        "roof_deck": 0.3221,
+        "parking": 0.1168
+      }
+    },
+    "b5114f8c85f28ee1c3bd666b": {
+      "price": 14250,
+      "price_percentile": 0.9868,
+      "amenities": {
+        "in_unit_laundry": true,
+        "elevator": true,
+        "doorman": true,
+        "dishwasher": true,
+        "balcony": false,
+        "pets_allowed": false,
+        "air_conditioning": false,
+        "gym": true,
+        "roof_deck": false,
+        "parking": false
+      },
+      "probabilities": {
+        "in_unit_laundry": 0.3261,
+        "elevator": 0.6655,
+        "doorman": 0.4747,
+        "dishwasher": 0.6261,
+        "balcony": 0.2076,
+        "pets_allowed": 0.6182,
+        "air_conditioning": 0.5661,
+        "gym": 0.405,
+        "roof_deck": 0.3261,
+        "parking": 0.1184
+      }
+    },
+    "1075d01c422497e5b0b8ae35": {
+      "price": 35000,
+      "price_percentile": 1,
+      "amenities": {
+        "in_unit_laundry": false,
+        "elevator": false,
+        "doorman": true,
+        "dishwasher": false,
+        "balcony": true,
+        "pets_allowed": false,
+        "air_conditioning": true,
+        "gym": true,
+        "roof_deck": true,
+        "parking": false
+      },
+      "probabilities": {
+        "in_unit_laundry": 0.33,
+        "elevator": 0.67,
+        "doorman": 0.48,
+        "dishwasher": 0.63,
+        "balcony": 0.21,
+        "pets_allowed": 0.62,
+        "air_conditioning": 0.57,
+        "gym": 0.41,
+        "roof_deck": 0.33,
+        "parking": 0.12
+      }
+    }
+  }
+}

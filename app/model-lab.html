@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Apartment Ranking Model Lab</title>
+    <link rel="stylesheet" href="/src/model-lab.css" />
+  </head>
+  <body>
+    <main class="lab-shell">
+      <header class="lab-header">
+        <div>
+          <p class="eyebrow">Internal model sandbox · PS 9</p>
+          <h1>Apartment ranking model lab</h1>
+          <p class="header-copy">Tune preferences and inspect exactly how one apartment's score changes.</p>
+        </div>
+        <a href="/" class="back-link">Back to apartment explorer</a>
+      </header>
+
+      <section class="apartment-picker" aria-labelledby="apartmentHeading">
+        <div>
+          <p class="eyebrow">Test case</p>
+          <h2 id="apartmentHeading">Selected apartment</h2>
+        </div>
+        <label>
+          <span>PS 9 apartment</span>
+          <select id="apartmentSelect"></select>
+        </label>
+        <div class="sticky-score" aria-live="polite">
+          <span>Match score</span>
+          <strong id="topMatchScore">—</strong>
+        </div>
+        <dl id="apartmentFacts" class="apartment-facts"></dl>
+      </section>
+
+      <div class="lab-grid">
+        <aside class="control-panel" aria-labelledby="controlsHeading">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Model inputs</p>
+              <h2 id="controlsHeading">Ranking preferences</h2>
+            </div>
+            <span id="activeCount" class="count-badge">0 active</span>
+          </div>
+          <p class="section-copy">Positions 1–5 are weighted preferences. Position 6 converts the feature into a requirement.</p>
+          <div id="modelControls" class="model-controls"></div>
+        </aside>
+
+        <section class="analysis-panel" aria-label="Live score analysis">
+          <div class="score-strip">
+            <div>
+              <span>Match score</span>
+              <strong id="totalScore">—</strong>
+            </div>
+            <div>
+              <span>Evidence coverage</span>
+              <strong id="coverageScore">—</strong>
+              <small>Selected preference weight with known apartment data</small>
+            </div>
+            <div>
+              <span>Eligibility</span>
+              <strong id="eligibilityStatus">No requirements</strong>
+            </div>
+          </div>
+
+          <section class="visual-section" aria-labelledby="curveHeading">
+            <div class="visual-heading">
+              <div>
+                <p class="eyebrow">Feature behavior</p>
+                <h2 id="curveHeading">Decay curve</h2>
+              </div>
+              <label>
+                <span>Inspect feature</span>
+                <select id="curveFeatureSelect"></select>
+              </label>
+            </div>
+            <div id="curveChart" class="curve-chart"></div>
+          </section>
+
+          <section class="visual-section" aria-labelledby="totalHeading">
+            <div class="visual-heading">
+              <div>
+                <p class="eyebrow">Aggregate calculation</p>
+                <h2 id="totalHeading">How the total is determined</h2>
+              </div>
+              <p id="scoreFormula" class="formula"></p>
+            </div>
+            <div id="contributionChart" class="contribution-chart"></div>
+          </section>
+        </section>
+      </div>
+    </main>
+    <script type="module" src="/src/model-lab.js"></script>
+  </body>
+</html>

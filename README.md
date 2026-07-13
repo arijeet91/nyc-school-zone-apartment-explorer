@@ -17,6 +17,7 @@ The answer is often no. This app treats school-zone assignment as a data-enginee
 - Selected-school profile with public school metrics, percentiles, admissions links, and kindergarten admissions matrix.
 - Matched apartment listings by school zone using point-in-polygon logic.
 - Compound sorting for rentals by bedrooms and rent.
+- PS 9 Apartment Ranking Model Lab for visually testing preference curves, step functions, weights, hard requirements, and score composition.
 - Canonical data pipeline with raw-source notes, source configs, validation scripts, and wiki documentation.
 
 ## Why It Exists
@@ -66,6 +67,12 @@ Open:
 
 ```text
 http://127.0.0.1:5173
+```
+
+Open the ranking sandbox at:
+
+```text
+http://127.0.0.1:5173/model-lab.html
 ```
 
 If port 5173 is in use:

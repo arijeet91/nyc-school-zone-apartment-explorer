@@ -44,6 +44,206 @@ const schoolProfile = document.querySelector("#schoolProfile");
 const listingRows = document.querySelector("#listingRows");
 const zoneWarning = document.querySelector("#zoneWarning");
 const sortButtons = document.querySelectorAll("[data-sort-field]");
+const featureList = document.querySelector("#featureList");
+const selectionCount = document.querySelector("#selectionCount");
+
+const rankingFeatures = [
+  {
+    id: "price",
+    label: "Monthly rent",
+    description: "Prefer apartments at or below your target rent.",
+    targetLabel: "Target maximum",
+    type: "number",
+    min: 500,
+    step: 100,
+    value: 4000,
+    prefix: "$",
+  },
+  {
+    id: "bedrooms",
+    label: "Bedrooms",
+    description: "Prefer apartments with at least this many bedrooms.",
+    targetLabel: "Desired bedrooms",
+    type: "number",
+    min: 0,
+    max: 10,
+    step: 1,
+    value: 2,
+  },
+  {
+    id: "bathrooms",
+    label: "Bathrooms",
+    description: "Prefer apartments with at least this many bathrooms.",
+    targetLabel: "Desired bathrooms",
+    type: "number",
+    min: 1,
+    max: 10,
+    step: 0.5,
+    value: 1,
+  },
+  {
+    id: "sqft",
+    label: "Living space",
+    description: "Prefer apartments at or above your target square footage.",
+    note: "Square footage is reported for 23.5% of current listings.",
+    targetLabel: "Desired square feet",
+    type: "number",
+    min: 100,
+    step: 50,
+    value: 1000,
+    suffix: "sq ft",
+  },
+  {
+    id: "school_distance",
+    label: "Distance to school",
+    description: "Prefer apartments within your target straight-line distance.",
+    targetLabel: "Desired maximum",
+    type: "number",
+    min: 0.1,
+    max: 10,
+    step: 0.1,
+    value: 0.5,
+    suffix: "miles",
+  },
+  {
+    id: "neighborhood",
+    label: "Neighborhood",
+    description: "Prefer apartments in a neighborhood you select.",
+    targetLabel: "Preferred neighborhood",
+    type: "select",
+  },
+  {
+    id: "grocery_distance",
+    label: "Grocery proximity",
+    description: "Choose grocery chains and a preferred distance.",
+    note: "Needs a grocery-location and listing-distance dataset before it can rank apartments.",
+    unavailable: true,
+  },
+];
+
+const rankerPreferences = Object.fromEntries(
+  rankingFeatures.map((feature) => [feature.id, { selected: false, importance: 3, target: feature.value ?? null }]),
+);
+
+function neighborhoodOptions() {
+  return [...new Set((listingsBySchool[selectedDbn] || []).map((listing) => listing.neighborhood).filter(Boolean))].sort();
+}
+
+function targetControl(feature) {
+  const preference = rankerPreferences[feature.id];
+  if (feature.type === "select") {
+    const options = neighborhoodOptions();
+    return `
+      <select class="feature-target" data-target-for="${feature.id}" ${preference.selected ? "" : "disabled"}>
+        <option value="">Choose a neighborhood</option>
+        ${options
+          .map(
+            (option) =>
+              `<option value="${escapeHtml(option)}" ${preference.target === option ? "selected" : ""}>${escapeHtml(option)}</option>`,
+          )
+          .join("")}
+      </select>
+    `;
+  }
+
+  return `
+    <div class="input-with-unit">
+      ${feature.prefix ? `<span>${feature.prefix}</span>` : ""}
+      <input
+        class="feature-target"
+        data-target-for="${feature.id}"
+        type="${feature.type}"
+        min="${feature.min}"
+        ${feature.max !== undefined ? `max="${feature.max}"` : ""}
+        step="${feature.step}"
+        value="${preference.target ?? feature.value}"
+        ${preference.selected ? "" : "disabled"}
+      />
+      ${feature.suffix ? `<span>${feature.suffix}</span>` : ""}
+    </div>
+  `;
+}
+
+function renderFeatureControls() {
+  featureList.innerHTML = rankingFeatures
+    .map(
+      (feature) => {
+        const preference = rankerPreferences[feature.id];
+        return `
+        <article class="feature-card${feature.unavailable ? " is-unavailable" : ""}${preference.selected ? " is-selected" : ""}" data-feature-card="${feature.id}">
+          <label class="feature-toggle">
+            <input type="checkbox" data-feature-toggle="${feature.id}" ${preference.selected ? "checked" : ""} ${feature.unavailable ? "disabled" : ""} />
+            <span>
+              <strong>${feature.label}</strong>
+              <small>${feature.description}</small>
+            </span>
+            ${feature.unavailable ? '<span class="feature-badge">Data needed</span>' : ""}
+          </label>
+          ${
+            feature.unavailable
+              ? ""
+              : `<div class="feature-settings" data-settings-for="${feature.id}" ${preference.selected ? "" : "hidden"}>
+                  <label>
+                    <span>${feature.targetLabel}</span>
+                    ${targetControl(feature)}
+                  </label>
+                  <label class="importance-control">
+                    <span>Importance <output data-importance-output="${feature.id}">${preference.importance} / 5</output></span>
+                    <input type="range" min="1" max="5" step="1" value="${preference.importance}" data-importance-for="${feature.id}" ${preference.selected ? "" : "disabled"} />
+                    <span class="range-labels"><small>Flexible</small><small>Essential</small></span>
+                  </label>
+                </div>`
+          }
+          ${feature.note ? `<p class="feature-note">${feature.note}</p>` : ""}
+        </article>
+      `;
+      },
+    )
+    .join("");
+  updateSelectionSummary();
+}
+
+function updateSelectionSummary() {
+  const count = Object.values(rankerPreferences).filter((preference) => preference.selected).length;
+  selectionCount.textContent = `${count} selected`;
+}
+
+function wireFeatureControls() {
+  featureList.addEventListener("change", (event) => {
+    const toggle = event.target.closest("[data-feature-toggle]");
+    if (toggle) {
+      const featureId = toggle.dataset.featureToggle;
+      const selected = toggle.checked;
+      rankerPreferences[featureId].selected = selected;
+      const card = featureList.querySelector(`[data-feature-card="${featureId}"]`);
+      const settings = card.querySelector(`[data-settings-for="${featureId}"]`);
+      card.classList.toggle("is-selected", selected);
+      settings.hidden = !selected;
+      settings.querySelectorAll("input, select").forEach((control) => (control.disabled = !selected));
+      updateSelectionSummary();
+      return;
+    }
+
+    const target = event.target.closest("[data-target-for]");
+    if (target) {
+      rankerPreferences[target.dataset.targetFor].target = target.value;
+    }
+  });
+
+  featureList.addEventListener("input", (event) => {
+    const target = event.target.closest("[data-target-for]");
+    if (target) {
+      rankerPreferences[target.dataset.targetFor].target = target.value;
+      return;
+    }
+
+    const slider = event.target.closest("[data-importance-for]");
+    if (!slider) return;
+    const featureId = slider.dataset.importanceFor;
+    rankerPreferences[featureId].importance = Number(slider.value);
+    featureList.querySelector(`[data-importance-output="${featureId}"]`).textContent = `${slider.value} / 5`;
+  });
+}
 
 function formatPercent(value) {
   if (value === null || value === undefined) return "n/a";
@@ -466,6 +666,7 @@ function chooseSchool(dbn) {
   }
 
   refreshMarkerStyles();
+  renderFeatureControls();
   renderSchool();
   renderListings();
 }
@@ -624,6 +825,8 @@ async function init() {
   schoolLocations = locationData;
 
   populateSchoolSelect();
+  renderFeatureControls();
+  wireFeatureControls();
   wireListingSort();
 
   zoneLayer = L.geoJSON(zones, {
